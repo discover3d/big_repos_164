@@ -1,0 +1,98 @@
+[gd_scene load_steps=8 format=3 uid="uid://b4woood27bok8"]
+
+[ext_resource type="Script" path="res://Zones/Mother/Code/Mother.gd" id="1_3gsji"]
+[ext_resource type="Texture2D" uid="uid://yrg38ufwnda5" path="res://Zones/Mother/Textures/Mother.png" id="2_1xav1"]
+[ext_resource type="Texture2D" uid="uid://d2pck25sa1w73" path="res://Zones/Mother/Textures/MotherSquint.png" id="3_06och"]
+[ext_resource type="Texture2D" uid="uid://bv0h0heni2qdo" path="res://Zones/Mother/Textures/Stars.png" id="4_06nfg"]
+
+[sub_resource type="Animation" id="Animation_mat1y"]
+resource_name = "spinning_stars"
+length = 36.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MotherControl/Background:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 36),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 6.28319]
+}
+
+[sub_resource type="Animation" id="Animation_5q3dn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MotherControl/Background:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bwg7h"]
+_data = {
+"RESET": SubResource("Animation_5q3dn"),
+"spinning_stars": SubResource("Animation_mat1y")
+}
+
+[node name="Mother" type="Node" node_paths=PackedStringArray("zoneControl", "foreground", "background", "backgroundAnimator")]
+script = ExtResource("1_3gsji")
+zoneControl = NodePath("MotherControl")
+foreground = NodePath("MotherControl/Foreground")
+foregroundAnimation = "Blink"
+foregroundTiming = 15.0
+foregroundBlink = 3.0
+foregroundTextures = Array[Texture]([ExtResource("2_1xav1"), ExtResource("3_06och")])
+background = NodePath("MotherControl/Background")
+backgroundAnimator = NodePath("BackgroundAnimator")
+
+[node name="MotherControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="MotherControl"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Background" type="TextureRect" parent="MotherControl"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(800, 800)
+texture = ExtResource("4_06nfg")
+
+[node name="Foreground" type="TextureRect" parent="MotherControl"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.667
+offset_bottom = -0.400085
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_1xav1")
+
+[node name="BackgroundAnimator" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_bwg7h")
+}
+autoplay = "spinning_stars"

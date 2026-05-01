@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bhy5a2tjakveg"]
+
+[ext_resource type="Script" path="res://Equipment/RangedWeapons/WanderersStaff/Code/WanderersStaff.gd" id="1_tlf6x"]
+
+[node name="WanderersStaff" type="Node"]
+script = ExtResource("1_tlf6x")

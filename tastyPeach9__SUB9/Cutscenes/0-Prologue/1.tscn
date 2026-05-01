@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://8471qqk5vvwv"]
+
+[ext_resource type="Script" path="res://Cutscenes/0-Prologue/1.gd" id="1_winu0"]
+[ext_resource type="PackedScene" uid="uid://bi7rkr8bgqgnt" path="res://Cutscenes/0-Prologue/1_1.tscn" id="2_8ogks"]
+[ext_resource type="PackedScene" uid="uid://cqrxl1dfv4a85" path="res://Cutscenes/0-Prologue/1_2.tscn" id="3_o21gb"]
+[ext_resource type="PackedScene" uid="uid://dhatbsqfiabrm" path="res://Cutscenes/0-Prologue/1_3.tscn" id="4_x7ulw"]
+
+[node name="1" type="Node"]
+script = ExtResource("1_winu0")
+selectionDescription = "Pick your heroic back-story."
+selection1 = "You're a war hero, hardened by countless blood-stained victories."
+selection2 = "You're a crafty loner who prioritizes self-preservation above all else."
+selection3 = "You're a cunning strategist, controlling the tides of battle on a whim."
+option1 = "Warrior"
+option2 = "Rogue"
+option3 = "Mage"
+confirmationText = "<null>"
+confirmationPrompt1 = "Positive."
+confirmationPrompt2 = "Actually..."
+sceneSplit = true
+confirmationMode = true
+confirmTextAuto = true
+nextSceneType = "Cutscene"
+nextScene1 = ExtResource("2_8ogks")
+nextScene2 = ExtResource("3_o21gb")
+nextScene3 = ExtResource("4_x7ulw")
+reward = true

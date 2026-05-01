@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://cli2yuf5kf0io"]
+
+[ext_resource type="PackedScene" uid="uid://cra064ucudkn2" path="res://prefabs/skidmark.tscn" id="1_tlxyy"]
+
+[node name="Boostmark" instance=ExtResource("1_tlxyy")]
+material_overlay = null
+emit = false
+distance = 0.05
+segments = 20
+lifetime = 0.075
+base_width = 0.3
+destroy_if_empty = false

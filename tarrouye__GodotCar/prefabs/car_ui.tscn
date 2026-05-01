@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3 uid="uid://spn2ggagxfek"]
+
+[ext_resource type="Script" path="res://scripts/car_ui.gd" id="1_f41kr"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7xmk4"]
+font_size = 24
+shadow_size = 5
+shadow_color = Color(0.32549, 0.372549, 0.698039, 1)
+
+[node name="Car UI" type="Node"]
+script = ExtResource("1_f41kr")
+
+[node name="StatsLabel" type="Label" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -207.0
+offset_top = -120.0
+offset_right = 207.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 72
+text = "Velocity: 0 u/s
+Orientation: (0, 1, 0)
+Nitro: Disabled"
+label_settings = SubResource("LabelSettings_7xmk4")

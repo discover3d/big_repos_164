@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://cra064ucudkn2"]
+
+[ext_resource type="Script" path="res://scripts/TrailRenderer.gd" id="1_b84hr"]
+[ext_resource type="Material" uid="uid://doj8uua4b0oox" path="res://assets/materials/skidmark.tres" id="1_c7i16"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hd760"]
+emission_enabled = true
+emission = Color(0.478431, 0.243137, 0.666667, 1)
+emission_energy_multiplier = 3.88
+
+[sub_resource type="Curve" id="Curve_c05pf"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.494505), 0.0, 1.4, 0, 0]
+point_count = 2
+
+[node name="Skidmark" type="MeshInstance3D"]
+material_override = SubResource("StandardMaterial3D_hd760")
+material_overlay = ExtResource("1_c7i16")
+skeleton = NodePath("")
+script = ExtResource("1_b84hr")
+segments = 20000
+lifetime = 1.5
+base_width = 0.15
+width_profile = SubResource("Curve_c05pf")
+destroy_if_empty = true

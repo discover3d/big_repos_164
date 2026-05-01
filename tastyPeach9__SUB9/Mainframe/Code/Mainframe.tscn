@@ -1,0 +1,4036 @@
+[gd_scene load_steps=96 format=3 uid="uid://dc7st0vwwtv24"]
+
+[ext_resource type="Script" path="res://Mainframe/Code/Mainframe.gd" id="1_llpya"]
+[ext_resource type="PackedScene" uid="uid://b4woood27bok8" path="res://Zones/Mother/Code/Mother.tscn" id="2_cqiln"]
+[ext_resource type="PackedScene" uid="uid://8471qqk5vvwv" path="res://Cutscenes/0-Prologue/1.tscn" id="2_pwm4k"]
+[ext_resource type="Texture2D" uid="uid://bm3rimdgi3r0o" path="res://Mainframe/Textures/FrameFuzz.png" id="3_74thy"]
+[ext_resource type="Theme" uid="uid://b0weedt2fknoj" path="res://Fonts/Resources/SpeakerName.tres" id="4_0kefx"]
+[ext_resource type="Script" path="res://Mainframe/Code/AnimatorCore.gd" id="4_i32yx"]
+[ext_resource type="Script" path="res://Mainframe/Code/MainframeControl.gd" id="4_s0stq"]
+[ext_resource type="Theme" uid="uid://mx8e563mnm1a" path="res://Fonts/Resources/DialogueText.tres" id="5_1f44j"]
+[ext_resource type="Script" path="res://Mainframe/Code/SFXCore.gd" id="5_ouq0g"]
+[ext_resource type="Texture2D" uid="uid://dxifpde6wcl82" path="res://Mainframe/Textures/Frame.png" id="6_itr44"]
+[ext_resource type="AudioStream" uid="uid://cw88hvrmni6on" path="res://SFX/tick.wav" id="6_yh5gw"]
+[ext_resource type="Theme" uid="uid://bjtnps8704vwm" path="res://Fonts/Resources/GiantSUB9.tres" id="7_64rt7"]
+[ext_resource type="AudioStream" uid="uid://da0lkppvkfr51" path="res://SFX/doublePop.wav" id="7_g2w1d"]
+[ext_resource type="Theme" uid="uid://idlwxje22a7h" path="res://Fonts/Resources/DialogueTextCondensed.tres" id="7_wwt4q"]
+[ext_resource type="AudioStream" uid="uid://d3w0l8yabi10l" path="res://SFX/echoingBeep.wav" id="8_aay2v"]
+[ext_resource type="Theme" uid="uid://na85k38eiiox" path="res://Fonts/Resources/SelectionText.tres" id="8_qnten"]
+[ext_resource type="Theme" uid="uid://coyudavp0r14f" path="res://Cutscenes/Resources/DialogueButton.tres" id="9_0safp"]
+[ext_resource type="AudioStream" uid="uid://bmokognyecinv" path="res://SFX/beep.wav" id="9_epoxb"]
+[ext_resource type="Texture2D" uid="uid://bnjq7kw8l56vi" path="res://Mainframe/Textures/HexGridBottom.png" id="9_oatdc"]
+[ext_resource type="AudioStream" uid="uid://cbrf216inpnvw" path="res://SFX/clickUp.wav" id="11_aob5c"]
+[ext_resource type="AudioStream" uid="uid://dikjs2dj3gbux" path="res://SFX/seatbeltTone.wav" id="12_4mhdx"]
+[ext_resource type="Script" path="res://Mainframe/Code/EquipmentCore.gd" id="12_7pju7"]
+[ext_resource type="AudioStream" uid="uid://b3l55gkpw7gb0" path="res://SFX/spacebarDown.wav" id="13_m0par"]
+[ext_resource type="AudioStream" uid="uid://batycmhwc1mwi" path="res://SFX/spacebarUp.wav" id="14_ehrc8"]
+[ext_resource type="Script" path="res://Mainframe/Code/PlayerCore.gd" id="14_y6dy2"]
+[ext_resource type="Theme" uid="uid://c04lrp1raovtj" path="res://Fonts/Resources/LargeText.tres" id="15_3a7ui"]
+[ext_resource type="Texture2D" uid="uid://bnawcowuf70h3" path="res://Mainframe/HUD/Textures/AttributesContainer.png" id="16_0swxp"]
+[ext_resource type="Texture2D" uid="uid://dwlpdwy1fmmse" path="res://Mainframe/HUD/Textures/ConsumablePointer.png" id="16_3af8y"]
+[ext_resource type="Texture2D" uid="uid://cf2kcgi1n6rh1" path="res://Mainframe/HUD/Textures/TitleHex.png" id="16_18hhc"]
+[ext_resource type="Texture2D" uid="uid://bq7lr5hhbtosu" path="res://Mainframe/HUD/Textures/AbilityBar.png" id="16_qj66j"]
+[ext_resource type="Texture2D" uid="uid://dhcl8h8uqitv2" path="res://Mainframe/DialogueBox/Textures/DialogueBox.png" id="16_srt3i"]
+[ext_resource type="Texture2D" uid="uid://dpy0ixq4tnbvs" path="res://Mainframe/HUD/Textures/Strength.png" id="17_2brl8"]
+[ext_resource type="Texture2D" uid="uid://dontw3tgoecf7" path="res://Mainframe/HUD/Textures/CooldownPointer.png" id="17_3coux"]
+[ext_resource type="Texture2D" uid="uid://cfxw8rdyn7yg7" path="res://Mainframe/HUD/Textures/TitleBar.png" id="17_f7egx"]
+[ext_resource type="Texture2D" uid="uid://x2lbwwn72t87" path="res://Mainframe/HUD/Textures/ChaosPointer.png" id="17_puhjp"]
+[ext_resource type="Texture2D" uid="uid://nt7c1tlshsuf" path="res://Mainframe/HUD/Textures/Agility.png" id="18_iueg3"]
+[ext_resource type="Theme" uid="uid://fbvoldcq2qj2" path="res://Fonts/Resources/AttributeLabel.tres" id="18_tqujy"]
+[ext_resource type="Theme" uid="uid://mo1kdpfq1i05" path="res://Fonts/Resources/AttributeValue.tres" id="19_jnr7g"]
+[ext_resource type="Texture2D" uid="uid://be7qlh4tyuypm" path="res://Mainframe/HUD/Textures/Intelligence.png" id="19_npe3r"]
+[ext_resource type="Texture2D" uid="uid://bayq0mgukk2x5" path="res://Mainframe/HUD/Textures/Wisdom.png" id="20_jxejx"]
+[ext_resource type="Script" path="res://Mainframe/Code/InputCore.gd" id="20_v77bn"]
+[ext_resource type="Texture2D" uid="uid://chocgrlqvxg64" path="res://Mainframe/HUD/Textures/Endurance.png" id="21_68mtq"]
+[ext_resource type="Script" path="res://Mainframe/Code/CutsceneCore.gd" id="21_bivkp"]
+[ext_resource type="Theme" uid="uid://rpf6e0jxlsa" path="res://Fonts/Resources/EquipmentDataDescription.tres" id="24_hx61r"]
+[ext_resource type="Texture2D" uid="uid://c47v8q0a4jtb2" path="res://Mainframe/HUD/Textures/Underglow.png" id="25_0mxbw"]
+[ext_resource type="Script" path="res://Mainframe/Resources/AbilityBar.gd" id="25_pb008"]
+[ext_resource type="Theme" uid="uid://vx63bbvo3o3" path="res://Fonts/Resources/AbilityDescription.tres" id="26_1yb1a"]
+[ext_resource type="Texture2D" uid="uid://b4mv1s8ly815b" path="res://Mainframe/Textures/HexGridTop.png" id="26_kh1rn"]
+[ext_resource type="Texture2D" uid="uid://b53wylgtgeump" path="res://Equipment/Textures/LockedAbilityIcon.png" id="27_dkvv8"]
+[ext_resource type="Script" path="res://Mainframe/Code/HUDControl.gd" id="37_yp1fu"]
+[ext_resource type="PackedScene" uid="uid://dw8bqrhmjmuxy" path="res://Equipment/MeleeWeapons/BaseballBat/Code/BaseballBat.tscn" id="46_aw5ei"]
+[ext_resource type="PackedScene" uid="uid://wyhq77mq5t7i" path="res://Equipment/RangedWeapons/Shotgun/Code/Shotgun.tscn" id="46_xc65c"]
+[ext_resource type="PackedScene" uid="uid://dq6hrvo5lruix" path="res://Equipment/Accessories/Paraphernalia/Code/Paraphernalia.tscn" id="49_gbec4"]
+[ext_resource type="PackedScene" uid="uid://dqbp20o1b8rxe" path="res://Equipment/Accessories/ExplosivesKit/Code/ExplosivesKit.tscn" id="49_scdcb"]
+
+[sub_resource type="Animation" id="Animation_rk4qa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUDCanvas/HUDControl/SUB9:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["[~-_-~]"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HUDCanvas/HUDControl/SUB9:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_gcf1g"]
+resource_name = "anxious"
+length = 9.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUDCanvas/HUDControl/SUB9:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 3, 6, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": ["[~'-'~]", "[~`-`~]", "[~'-'~]", "[~`-`~]", "[~'-'~]"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HUDCanvas/HUDControl/SUB9:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HUDCanvas/HUDControl/SUB9:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_onwvr"]
+resource_name = "awaken"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUDCanvas/HUDControl/SUB9:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 2.3, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": ["[~-_-~]", "[~'_'~]", "[~-_-~]", "[~'_'~]"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HUDCanvas/HUDControl/SUB9:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HUDCanvas/HUDControl/SUB9:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_kxfiv"]
+resource_name = "chaos"
+length = 9.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUDCanvas/HUDControl/SUB9:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 2, 2.1, 2.8, 2.9, 3, 3.1, 3.2, 3.3, 3.5, 3.8, 6, 6.1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["[~-w-~]", "[~'w'~]", "[~-w-~]", "[~'w'~]", "[color=#ea000f][KILL!][/color]", "", "[color=#ea000f][KILL!][/color]", "", "[color=#ea000f][KILL!][/color]", "", "[~'w'~]", "[~'W'~]", "[~-w-~]", "[~'w'~]"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HUDCanvas/HUDControl/SUB9:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HUDCanvas/HUDControl/SUB9:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_8h68a"]
+resource_name = "disable"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUDCanvas/HUDControl/SUB9:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HUDCanvas/HUDControl/SUB9:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HUDCanvas/HUDControl/SUB9:text")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["[~-_-~]"]
+}
+
+[sub_resource type="Animation" id="Animation_jqvj3"]
+resource_name = "enable"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUDCanvas/HUDControl/SUB9:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HUDCanvas/HUDControl/SUB9:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_1dbpn"]
+resource_name = "idle"
+length = 9.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUDCanvas/HUDControl/SUB9:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6, 6.1, 8.5, 8.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": ["[~'_'~]", "[~-_-~]", "[~'_'~]", "[~-_-~]", "[~'_'~]"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HUDCanvas/HUDControl/SUB9:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HUDCanvas/HUDControl/SUB9:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_vw82c"]
+resource_name = "searching"
+length = 9.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUDCanvas/HUDControl/SUB9:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0999999, 0.5, 1.9, 2.1, 5, 7),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["[~-_-~]", "[~'_'~]", "[~p_-~]", "[~-_q~]", "[~p_-~]", "[~-_q~]", "[~p_-~]"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HUDCanvas/HUDControl/SUB9:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HUDCanvas/HUDControl/SUB9:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_t7lgo"]
+resource_name = "snooty"
+length = 9.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUDCanvas/HUDControl/SUB9:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.5, 1.5, 2, 6, 6.1, 7, 7.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["[~-_-~]", "[~'_'~]", "[~`^`~]", "[~`-`~]", "[~`^`~]", "[~-^-~]", "[~`^`~]", "[~`-`~]", "[~`^`~]"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HUDCanvas/HUDControl/SUB9:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HUDCanvas/HUDControl/SUB9:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ylscs"]
+resource_name = "talking"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUDCanvas/HUDControl/SUB9:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.5, 1.8, 1.9),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["[~'o'~]", "[~'-'~]", "[~'o'~]", "[~'-'~]", "[~'_'~]", "[~'.'~]", "[~'-'~]", "[~'o'~]", "[~'-'~]", "[~'o'~]", "[~'-'~]", "[~'_'~]", "[~-_-~]", "[~'_'~]"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HUDCanvas/HUDControl/SUB9:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HUDCanvas/HUDControl/SUB9:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_3gjsb"]
+resource_name = "thinking"
+length = 9.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HUDCanvas/HUDControl/SUB9:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0999999, 0.5, 3, 4, 6, 6.1, 6.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": ["[~-_-~]", "[~'_'~]", "[~`-`~]", "[~`_`~]", "[~`-`~]", "[~-_-~]", "[~'_'~]", "[~`-`~]"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HUDCanvas/HUDControl/SUB9:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HUDCanvas/HUDControl/SUB9:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_1cyml"]
+_data = {
+"RESET": SubResource("Animation_rk4qa"),
+"anxious": SubResource("Animation_gcf1g"),
+"awaken": SubResource("Animation_onwvr"),
+"chaos": SubResource("Animation_kxfiv"),
+"disable": SubResource("Animation_8h68a"),
+"enable": SubResource("Animation_jqvj3"),
+"idle": SubResource("Animation_1dbpn"),
+"searching": SubResource("Animation_vw82c"),
+"snooty": SubResource("Animation_t7lgo"),
+"talking": SubResource("Animation_ylscs"),
+"thinking": SubResource("Animation_3gjsb")
+}
+
+[sub_resource type="Animation" id="Animation_76m8f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MainframeCanvas/MainframeControl/DialogueBox:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainframeCanvas/MainframeControl/DialogueBox:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 1200)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MainframeCanvas/MainframeControl/DialogueBox/SpeakerName:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MainframeCanvas/MainframeControl/DialogueBox/DialogueText:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("MainframeCanvas/MainframeControl/DialogueBox/2SelectionText1:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("MainframeCanvas/MainframeControl/DialogueBox/2SelectionText2:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("MainframeCanvas/MainframeControl/DialogueBox/3SelectionText1:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("MainframeCanvas/MainframeControl/DialogueBox/3SelectionText2:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("MainframeCanvas/MainframeControl/DialogueBox/3SelectionText3:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("MainframeCanvas/MainframeControl/DialogueBox/SelectionDescription:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_yfrb6"]
+resource_name = "lower"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MainframeCanvas/MainframeControl/DialogueBox:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainframeCanvas/MainframeControl/DialogueBox:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 750), Vector2(0, 1200)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MainframeCanvas/MainframeControl/DialogueBox/SpeakerName:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MainframeCanvas/MainframeControl/DialogueBox/DialogueText:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_1bxlf"]
+resource_name = "raise"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MainframeCanvas/MainframeControl/DialogueBox:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("MainframeCanvas/MainframeControl/DialogueBox:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 1200), Vector2(0, 750)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("MainframeCanvas/MainframeControl/DialogueBox/SpeakerName:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("MainframeCanvas/MainframeControl/DialogueBox/DialogueText:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_6rn1c"]
+resource_name = "play"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nquh4"]
+_data = {
+"RESET": SubResource("Animation_76m8f"),
+"disable": SubResource("Animation_yfrb6"),
+"enable": SubResource("Animation_1bxlf"),
+"play": SubResource("Animation_6rn1c")
+}
+
+[sub_resource type="Animation" id="Animation_r18nh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 1200)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/2SelectionText1:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/2SelectionText2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/SelectionDescription:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_od1o8"]
+resource_name = "disable"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 750), Vector2(0, 1200)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/2SelectionText1:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/2SelectionText2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/SelectionDescription:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../SFXCore/EchoingBeep:playing")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_7w0sp"]
+resource_name = "enable"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 1200), Vector2(0, 750)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/2SelectionText1:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/2SelectionText2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/SelectionDescription:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/SpeakerName:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/DialogueText:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/3SelectionText1:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/3SelectionText2:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/3SelectionText3:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../InputCore:selectionMode")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_h3p0f"]
+resource_name = "play"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_11820"]
+_data = {
+"RESET": SubResource("Animation_r18nh"),
+"disable": SubResource("Animation_od1o8"),
+"enable": SubResource("Animation_7w0sp"),
+"play": SubResource("Animation_h3p0f")
+}
+
+[sub_resource type="Animation" id="Animation_bjfi4"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 1200)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/3SelectionText1:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/3SelectionText2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/3SelectionText3:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/SelectionDescription:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_cpbb7"]
+resource_name = "disable"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 750), Vector2(0, 1200)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/3SelectionText1:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/3SelectionText2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/3SelectionText3:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/SelectionDescription:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../SFXCore/EchoingBeep:playing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_00fo3"]
+resource_name = "enable"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 1200), Vector2(0, 750)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/3SelectionText1:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/3SelectionText2:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/3SelectionText3:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/SelectionDescription:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/SpeakerName:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/DialogueText:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/2SelectionText1:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../MainframeCanvas/MainframeControl/DialogueBox/2SelectionText2:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../InputCore:selectionMode")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_gtpxr"]
+resource_name = "play"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_qh2bf"]
+_data = {
+"RESET": SubResource("Animation_bjfi4"),
+"disable": SubResource("Animation_cpbb7"),
+"enable": SubResource("Animation_00fo3"),
+"play": SubResource("Animation_gtpxr")
+}
+
+[sub_resource type="Animation" id="Animation_y4o6n"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ShutterCanvas/ShutterControl:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ShutterCanvas/ShutterControl:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_qkn4u"]
+resource_name = "close"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ShutterCanvas/ShutterControl:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ShutterCanvas/ShutterControl:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_bg3bh"]
+resource_name = "open"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ShutterCanvas/ShutterControl:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ShutterCanvas/ShutterControl:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cr1y4"]
+_data = {
+"RESET": SubResource("Animation_y4o6n"),
+"close": SubResource("Animation_qkn4u"),
+"open": SubResource("Animation_bg3bh")
+}
+
+[sub_resource type="Animation" id="Animation_l3cq5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../HUDCanvas/HUDControl/HexGrid:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../HUDCanvas/HUDControl/HexGrid:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AttributesZone:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL1:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL1:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-144, 287)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL2:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-144, 387)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL2:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL3:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL3:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-144, 486)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../HUDCanvas/HUDControl/HexGrid/TitleHex:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("../HUDCanvas/HUDControl/HexGrid/TitleHex:modulate")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("../HUDCanvas/HUDControl/HexGrid/TitleHex:scale")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("../HUDCanvas/HUDControl/HexGrid/TitleHex:rotation")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("../HUDCanvas/HUDControl/HexGrid/TitleHex/TitleBannerZone/TitleBanner:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-411, 101)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AttributesZone/AttributesContainer:position")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(500, -120)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1:position")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-591, 101)]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1:self_modulate")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2:visible")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2:position")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-591, 201)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2:self_modulate")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3:visible")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3:position")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-591, 301)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3:self_modulate")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1/Underglow:modulate")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2/Underglow:modulate")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3/Underglow:modulate")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("../HUDCanvas/HUDControl/HexGrid/GridShadow:visible")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("../HUDCanvas/HUDControl/HexGrid/GridShadow:self_modulate")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL4:visible")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL4:self_modulate")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL4:visible")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("../HUDCanvas/HUDControl/HexGrid/TitleHex/Icon:self_modulate")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ciahd"]
+resource_name = "disable_equipment_data"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../HUDCanvas/HUDControl/HexGrid:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../HUDCanvas/HUDControl/HexGrid:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AttributesZone:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL1:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL2:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL3:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../HUDCanvas/HUDControl/HexGrid/TitleHex:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../HUDCanvas/HUDControl/HexGrid/TitleHex/TitleBannerZone/TitleBanner:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(452, 101), Vector2(-411, 101)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../HUDCanvas/HUDControl/HexGrid/TitleHex:modulate")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../HUDCanvas/HUDControl/HexGrid/TitleHex:scale")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0, 0)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("../HUDCanvas/HUDControl/HexGrid/TitleHex:rotation")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AttributesZone/AttributesContainer:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(500, -120)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL1:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-144, 287)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL2:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-144, 387)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL3:position")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-144, 486)]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2:visible")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3:visible")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1:position")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-591, 101)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2:position")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-591, 201)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3:position")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-591, 301)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1/Underglow:modulate")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2/Underglow:modulate")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3/Underglow:modulate")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("../HUDCanvas/HUDControl/HexGrid/GridShadow:visible")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("../HUDCanvas/HUDControl/HexGrid/GridShadow:self_modulate")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.388235), Color(1, 1, 1, 0)]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL4:visible")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL4:visible")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1:self_modulate")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2:self_modulate")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3:self_modulate")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL4:self_modulate")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("../HUDCanvas/HUDControl/HexGrid/TitleHex/Icon:self_modulate")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_oj3nn"]
+resource_name = "enable_equipment_data"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../HUDCanvas/HUDControl/HexGrid:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AttributesZone:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL1:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL2:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL3:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../HUDCanvas/HUDControl/HexGrid/TitleHex:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../HUDCanvas/HUDControl/HexGrid/TitleHex/TitleBannerZone/TitleBanner:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.5, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(-411, 101), Vector2(452, 101)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("../HUDCanvas/HUDControl/HexGrid/TitleHex:modulate")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("../HUDCanvas/HUDControl/HexGrid/TitleHex:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("../HUDCanvas/HUDControl/HexGrid/TitleHex:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-6.28319, 0.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AttributesZone/AttributesContainer:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 1, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(500, -120), Vector2(500, -120), Vector2(500, 78)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL1:position")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 0.6, 1.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-144, 287), Vector2(-144, 287), Vector2(12, 287)]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL2:position")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-144, 387), Vector2(-144, 387), Vector2(12, 387)]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL3:position")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0, 0.8, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-144, 486), Vector2(-144, 486), Vector2(12, 486)]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1:visible")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2:visible")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3:visible")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1:position")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0, 1.5, 2.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-591, 101), Vector2(-591, 101), Vector2(531, 101)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2:position")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0, 1.6, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-591, 201), Vector2(-591, 201), Vector2(531, 201)]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3:position")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0, 1.7, 2.7),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-591, 301), Vector2(-591, 301), Vector2(531, 301)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1/Underglow:modulate")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0, 2.5, 2.8),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2/Underglow:modulate")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0, 2.6, 2.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3/Underglow:modulate")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0, 2.7, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("../HUDCanvas/HUDControl/HexGrid/GridShadow:visible")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("../HUDCanvas/HUDControl/HexGrid/GridShadow:self_modulate")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.388235)]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL4:visible")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("../HUDCanvas/HUDControl/HexGrid/PointerL4:visible")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1:self_modulate")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2:self_modulate")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3:self_modulate")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/31/type = "value"
+tracks/31/imported = false
+tracks/31/enabled = true
+tracks/31/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL4:self_modulate")
+tracks/31/interp = 1
+tracks/31/loop_wrap = true
+tracks/31/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/32/type = "value"
+tracks/32/imported = false
+tracks/32/enabled = true
+tracks/32/path = NodePath("../HUDCanvas/HUDControl/HexGrid/TitleHex/Icon:self_modulate")
+tracks/32/interp = 1
+tracks/32/loop_wrap = true
+tracks/32/keys = {
+"times": PackedFloat32Array(0, 0.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/33/type = "value"
+tracks/33/imported = false
+tracks/33/enabled = true
+tracks/33/path = NodePath("../HUDCanvas/HUDControl/HexGrid:modulate")
+tracks/33/interp = 1
+tracks/33/loop_wrap = true
+tracks/33/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_r43n7"]
+resource_name = "equipment_data_idle"
+length = 30.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2:self_modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 3.5, 6.5, 9.5, 12.5, 15.5, 18.5, 21.5, 24.5, 27.5, 30),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1, 4, 7, 10, 13, 16, 19, 22, 25, 28, 30),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("../HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL4:self_modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1.5, 4.5, 7.5, 10.5, 13.5, 16.5, 19.5, 22.5, 25.5, 28.5, 30),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("../HUDCanvas/HUDControl/HexGrid/TitleHex/Icon:self_modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 3, 6, 9, 12, 15, 18, 21, 24, 27, 30),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1), Color(1, 1, 1, 0.584314), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kfjva"]
+_data = {
+"RESET": SubResource("Animation_l3cq5"),
+"disable": SubResource("Animation_ciahd"),
+"enable": SubResource("Animation_oj3nn"),
+"idle": SubResource("Animation_r43n7")
+}
+
+[sub_resource type="Animation" id="Animation_wbnox"]
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_p77dh"]
+resource_name = "top_hex_grid_idle"
+length = 18.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../HUDCanvas/HUDControl/HexGrid/GridShadow:self_modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 6, 9, 12, 15, 18),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.388235), Color(1, 1, 1, 1), Color(1, 1, 1, 0.388235), Color(1, 1, 1, 1), Color(1, 1, 1, 0.388235), Color(1, 1, 1, 1), Color(1, 1, 1, 0.388235)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../HUDCanvas/HUDControl/HexGrid/GridShadow:scale")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3, 6, 9, 12, 15, 18),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0.99, 0.99), Vector2(1.05, 1.05), Vector2(0.99, 0.99), Vector2(1.05, 1.05), Vector2(0.99, 0.99), Vector2(1.05, 1.05), Vector2(0.99, 0.99)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_rna10"]
+_data = {
+"RESET": SubResource("Animation_wbnox"),
+"idle": SubResource("Animation_p77dh")
+}
+
+[sub_resource type="Animation" id="Animation_5m3nd"]
+resource_name = "hex_grid_idle"
+length = 12.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MainframeCanvas/MainframeControl/DialogueBox/BottomHexGrid:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3, 6, 9, 12),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-3, 5), Vector2(0, 6.00002), Vector2(4, 5.00001), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4lu8f"]
+_data = {
+"idle": SubResource("Animation_5m3nd")
+}
+
+[node name="Mainframe" type="Node" node_paths=PackedStringArray("playerCore", "equipmentCore", "animatorCore", "sfxCore", "inputCore", "worldHandle", "cutsceneCore", "mainframeControl", "hudControl")]
+script = ExtResource("1_llpya")
+playerCore = NodePath("PlayerCore")
+equipmentCore = NodePath("EquipmentCore")
+animatorCore = NodePath("AnimatorCore")
+sfxCore = NodePath("SFXCore")
+inputCore = NodePath("InputCore")
+worldHandle = NodePath("WorldHandle")
+cutsceneCore = NodePath("CutsceneCore")
+mainframeControl = NodePath("MainframeCanvas/MainframeControl")
+hudControl = NodePath("HUDCanvas/HUDControl")
+mother = ExtResource("2_cqiln")
+cutscene001 = ExtResource("2_pwm4k")
+
+[node name="PlayerCore" type="Node" parent="." node_paths=PackedStringArray("bleedTimer", "burnTimer", "electrifyTimer", "freezeTimer", "koTimer", "poisonTimer", "stunTimer", "strengthDebuffTimer", "intelligenceDebuffTimer", "wisdomDebuffTimer", "agilityDebuffTimer", "enduranceDebuffTimer")]
+script = ExtResource("14_y6dy2")
+bleedTimer = NodePath("BleedTimer")
+burnTimer = NodePath("BurnTimer")
+electrifyTimer = NodePath("ElectrifyTimer")
+freezeTimer = NodePath("FreezeTimer")
+koTimer = NodePath("KOTimer")
+poisonTimer = NodePath("PoisonTimer")
+stunTimer = NodePath("StunTimer")
+strengthDebuffTimer = NodePath("StrengthDebuffTimer")
+intelligenceDebuffTimer = NodePath("IntelligenceDebuffTimer")
+wisdomDebuffTimer = NodePath("WisdomDebuffTimer")
+agilityDebuffTimer = NodePath("AgilityDebuffTimer")
+enduranceDebuffTimer = NodePath("EnduranceDebuffTimer")
+
+[node name="BleedTimer" type="Timer" parent="PlayerCore"]
+one_shot = true
+
+[node name="BurnTimer" type="Timer" parent="PlayerCore"]
+one_shot = true
+
+[node name="ElectrifyTimer" type="Timer" parent="PlayerCore"]
+one_shot = true
+
+[node name="FreezeTimer" type="Timer" parent="PlayerCore"]
+one_shot = true
+
+[node name="KOTimer" type="Timer" parent="PlayerCore"]
+one_shot = true
+
+[node name="PoisonTimer" type="Timer" parent="PlayerCore"]
+one_shot = true
+
+[node name="StunTimer" type="Timer" parent="PlayerCore"]
+one_shot = true
+
+[node name="StrengthDebuffTimer" type="Timer" parent="PlayerCore"]
+one_shot = true
+
+[node name="IntelligenceDebuffTimer" type="Timer" parent="PlayerCore"]
+one_shot = true
+
+[node name="WisdomDebuffTimer" type="Timer" parent="PlayerCore"]
+one_shot = true
+
+[node name="AgilityDebuffTimer" type="Timer" parent="PlayerCore"]
+one_shot = true
+
+[node name="EnduranceDebuffTimer" type="Timer" parent="PlayerCore"]
+one_shot = true
+
+[node name="EquipmentCore" type="Node" parent="." node_paths=PackedStringArray("rangedWeaponHandle", "meleeWeaponHandle", "accessory1Handle", "accessory2Handle")]
+script = ExtResource("12_7pju7")
+rangedWeaponHandle = NodePath("RangedWeaponHandle")
+meleeWeaponHandle = NodePath("MeleeWeaponHandle")
+accessory1Handle = NodePath("Accessory1Handle")
+accessory2Handle = NodePath("Accessory2Handle")
+baseballBat = ExtResource("46_aw5ei")
+explosivesKit = ExtResource("49_scdcb")
+paraphernalia = ExtResource("49_gbec4")
+shotgun = ExtResource("46_xc65c")
+
+[node name="RangedWeaponHandle" type="Node" parent="EquipmentCore"]
+
+[node name="MeleeWeaponHandle" type="Node" parent="EquipmentCore"]
+
+[node name="Accessory1Handle" type="Node" parent="EquipmentCore"]
+
+[node name="Accessory2Handle" type="Node" parent="EquipmentCore"]
+
+[node name="AnimatorCore" type="Node" parent="." node_paths=PackedStringArray("sub9Animator", "dialogueAnimator", "twoSelectionAnimator", "threeSelectionAnimator", "shutterAnimator", "equipmentDataAnimator")]
+script = ExtResource("4_i32yx")
+sub9Animator = NodePath("SUB9Animator")
+dialogueAnimator = NodePath("DialogueAnimator")
+twoSelectionAnimator = NodePath("TwoSelectionAnimator")
+threeSelectionAnimator = NodePath("ThreeSelectionAnimator")
+shutterAnimator = NodePath("ShutterAnimator")
+equipmentDataAnimator = NodePath("EquipmentDataAnimator")
+
+[node name="SUB9Animator" type="AnimationPlayer" parent="AnimatorCore"]
+root_node = NodePath("../..")
+libraries = {
+"": SubResource("AnimationLibrary_1cyml")
+}
+
+[node name="DialogueAnimator" type="AnimationPlayer" parent="AnimatorCore"]
+root_node = NodePath("../..")
+libraries = {
+"": SubResource("AnimationLibrary_nquh4")
+}
+
+[node name="TwoSelectionAnimator" type="AnimationPlayer" parent="AnimatorCore"]
+libraries = {
+"": SubResource("AnimationLibrary_11820")
+}
+
+[node name="ThreeSelectionAnimator" type="AnimationPlayer" parent="AnimatorCore"]
+libraries = {
+"": SubResource("AnimationLibrary_qh2bf")
+}
+
+[node name="ShutterAnimator" type="AnimationPlayer" parent="AnimatorCore"]
+root_node = NodePath("../..")
+libraries = {
+"": SubResource("AnimationLibrary_cr1y4")
+}
+
+[node name="EquipmentDataAnimator" type="AnimationPlayer" parent="AnimatorCore"]
+libraries = {
+"": SubResource("AnimationLibrary_kfjva")
+}
+autoplay = "idle"
+
+[node name="TopHexGridAnimator" type="AnimationPlayer" parent="AnimatorCore"]
+libraries = {
+"": SubResource("AnimationLibrary_rna10")
+}
+autoplay = "idle"
+
+[node name="BottomHexGridAnimator" type="AnimationPlayer" parent="AnimatorCore"]
+root_node = NodePath("../..")
+libraries = {
+"": SubResource("AnimationLibrary_4lu8f")
+}
+autoplay = "idle"
+
+[node name="SFXCore" type="Node" parent="." node_paths=PackedStringArray("tick", "doublePop", "echoingBeep", "beep", "click", "seatbeltTone", "spacebarDown", "spacebarUp")]
+script = ExtResource("5_ouq0g")
+tick = NodePath("Tick")
+doublePop = NodePath("DoublePop")
+echoingBeep = NodePath("EchoingBeep")
+beep = NodePath("Beep")
+click = NodePath("Click")
+seatbeltTone = NodePath("SeatbeltTone")
+spacebarDown = NodePath("SpacebarDown")
+spacebarUp = NodePath("SpacebarUp")
+
+[node name="Tick" type="AudioStreamPlayer" parent="SFXCore"]
+stream = ExtResource("6_yh5gw")
+bus = &"SFX"
+
+[node name="DoublePop" type="AudioStreamPlayer" parent="SFXCore"]
+stream = ExtResource("7_g2w1d")
+bus = &"SFX"
+
+[node name="EchoingBeep" type="AudioStreamPlayer" parent="SFXCore"]
+stream = ExtResource("8_aay2v")
+bus = &"SFX"
+
+[node name="Beep" type="AudioStreamPlayer" parent="SFXCore"]
+stream = ExtResource("9_epoxb")
+bus = &"SFX"
+
+[node name="Click" type="AudioStreamPlayer" parent="SFXCore"]
+stream = ExtResource("11_aob5c")
+bus = &"SFX"
+
+[node name="SeatbeltTone" type="AudioStreamPlayer" parent="SFXCore"]
+stream = ExtResource("12_4mhdx")
+volume_db = -9.0
+bus = &"SFX"
+
+[node name="SpacebarDown" type="AudioStreamPlayer" parent="SFXCore"]
+stream = ExtResource("13_m0par")
+bus = &"SFX"
+
+[node name="SpacebarUp" type="AudioStreamPlayer" parent="SFXCore"]
+stream = ExtResource("14_ehrc8")
+bus = &"SFX"
+
+[node name="InputCore" type="Node" parent="."]
+script = ExtResource("20_v77bn")
+
+[node name="CutsceneCore" type="Node" parent="." node_paths=PackedStringArray("dialogueTimer")]
+script = ExtResource("21_bivkp")
+dialogueTimer = NodePath("DialogueTimer")
+
+[node name="DialogueTimer" type="Timer" parent="CutsceneCore"]
+one_shot = true
+
+[node name="WorldHandle" type="Node" parent="."]
+
+[node name="Mainframe2D" type="Node2D" parent="."]
+position = Vector2(600, 600)
+
+[node name="MainCamera" type="Camera2D" parent="Mainframe2D"]
+position_smoothing_enabled = true
+
+[node name="MainframeCanvas" type="CanvasLayer" parent="."]
+layer = 9
+
+[node name="MainframeControl" type="Control" parent="MainframeCanvas" node_paths=PackedStringArray("largeText", "dialogueBox", "speakerName", "dialogueText", "dialogueTimer", "selectionDescription", "twoSelectionText1", "twoSelectionButton1", "twoSelectionText2", "twoSelectionButton2", "threeSelectionText1", "threeSelectionButton1", "threeSelectionText2", "threeSelectionButton2", "threeSelectionText3", "threeSelectionButton3")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4_s0stq")
+largeText = NodePath("LargeText")
+dialogueBox = NodePath("DialogueBox")
+speakerName = NodePath("DialogueBox/SpeakerName")
+dialogueText = NodePath("DialogueBox/DialogueText")
+dialogueTimer = NodePath("../../CutsceneCore/DialogueTimer")
+selectionDescription = NodePath("DialogueBox/SelectionDescription")
+twoSelectionText1 = NodePath("DialogueBox/2SelectionText1")
+twoSelectionButton1 = NodePath("DialogueBox/2SelectionText1/2SelectionButton1")
+twoSelectionText2 = NodePath("DialogueBox/2SelectionText2")
+twoSelectionButton2 = NodePath("DialogueBox/2SelectionText2/2SelectionButton2")
+threeSelectionText1 = NodePath("DialogueBox/3SelectionText1")
+threeSelectionButton1 = NodePath("DialogueBox/3SelectionText1/3SelectionButton1")
+threeSelectionText2 = NodePath("DialogueBox/3SelectionText2")
+threeSelectionButton2 = NodePath("DialogueBox/3SelectionText2/3SelectionButton2")
+threeSelectionText3 = NodePath("DialogueBox/3SelectionText3")
+threeSelectionButton3 = NodePath("DialogueBox/3SelectionText3/3SelectionButton3")
+
+[node name="FrameFuzz" type="TextureRect" parent="MainframeCanvas/MainframeControl"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_74thy")
+
+[node name="DialogueBox" type="TextureRect" parent="MainframeCanvas/MainframeControl"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = 1200.0
+offset_right = 1200.0
+offset_bottom = 1650.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("16_srt3i")
+
+[node name="BottomHexGrid" type="TextureRect" parent="MainframeCanvas/MainframeControl/DialogueBox"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(600, 225)
+mouse_filter = 2
+texture = ExtResource("9_oatdc")
+
+[node name="SpeakerName" type="Label" parent="MainframeCanvas/MainframeControl/DialogueBox"]
+visible = false
+layout_mode = 0
+offset_left = 50.0
+offset_top = 90.0
+offset_right = 1150.0
+offset_bottom = 153.0
+theme = ExtResource("4_0kefx")
+text = "[name]"
+clip_text = true
+
+[node name="DialogueText" type="RichTextLabel" parent="MainframeCanvas/MainframeControl/DialogueBox"]
+visible = false
+layout_mode = 0
+offset_left = 50.0
+offset_top = 170.0
+offset_right = 1150.0
+offset_bottom = 410.0
+mouse_filter = 2
+theme = ExtResource("5_1f44j")
+bbcode_enabled = true
+text = "[This is some sample dialogue text.]"
+fit_content = true
+scroll_active = false
+
+[node name="SelectionDescription" type="RichTextLabel" parent="MainframeCanvas/MainframeControl/DialogueBox"]
+visible = false
+layout_mode = 0
+offset_left = 50.0
+offset_top = 86.0
+offset_right = 1150.0
+offset_bottom = 149.0
+mouse_filter = 2
+theme = ExtResource("7_wwt4q")
+bbcode_enabled = true
+text = "[This is an example.]"
+fit_content = true
+scroll_active = false
+
+[node name="2SelectionText1" type="Label" parent="MainframeCanvas/MainframeControl/DialogueBox"]
+visible = false
+layout_mode = 0
+offset_left = 50.0
+offset_top = 170.0
+offset_right = 600.0
+offset_bottom = 410.0
+theme = ExtResource("8_qnten")
+text = "[This is some sample dialogue text.]"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+
+[node name="2SelectionButton1" type="Button" parent="MainframeCanvas/MainframeControl/DialogueBox/2SelectionText1"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("../../2SelectionText2/2SelectionButton2")
+focus_neighbor_right = NodePath("../../2SelectionText2/2SelectionButton2")
+focus_next = NodePath("../../2SelectionText2/2SelectionButton2")
+focus_previous = NodePath("../../2SelectionText2/2SelectionButton2")
+theme = ExtResource("9_0safp")
+
+[node name="2SelectionText2" type="Label" parent="MainframeCanvas/MainframeControl/DialogueBox"]
+visible = false
+layout_mode = 0
+offset_left = 600.0
+offset_top = 170.0
+offset_right = 1150.0
+offset_bottom = 410.0
+theme = ExtResource("8_qnten")
+text = "[This is some sample dialogue text.]"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+
+[node name="2SelectionButton2" type="Button" parent="MainframeCanvas/MainframeControl/DialogueBox/2SelectionText2"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("../../2SelectionText1/2SelectionButton1")
+focus_neighbor_right = NodePath("../../2SelectionText1/2SelectionButton1")
+focus_next = NodePath("../../2SelectionText1/2SelectionButton1")
+focus_previous = NodePath("../../2SelectionText1/2SelectionButton1")
+theme = ExtResource("9_0safp")
+
+[node name="3SelectionText1" type="Label" parent="MainframeCanvas/MainframeControl/DialogueBox"]
+visible = false
+layout_mode = 0
+offset_left = 50.0
+offset_top = 170.0
+offset_right = 410.0
+offset_bottom = 410.0
+theme = ExtResource("8_qnten")
+text = "[This is some sample dialogue text.]"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+
+[node name="3SelectionButton1" type="Button" parent="MainframeCanvas/MainframeControl/DialogueBox/3SelectionText1"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("../../3SelectionText3/3SelectionButton3")
+focus_neighbor_right = NodePath("../../3SelectionText2/3SelectionButton2")
+focus_next = NodePath("../../3SelectionText2/3SelectionButton2")
+focus_previous = NodePath("../../3SelectionText3/3SelectionButton3")
+theme = ExtResource("9_0safp")
+
+[node name="3SelectionText2" type="Label" parent="MainframeCanvas/MainframeControl/DialogueBox"]
+visible = false
+layout_mode = 0
+offset_left = 420.0
+offset_top = 170.0
+offset_right = 780.0
+offset_bottom = 410.0
+theme = ExtResource("8_qnten")
+text = "[This is some sample dialogue text.]"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+
+[node name="3SelectionButton2" type="Button" parent="MainframeCanvas/MainframeControl/DialogueBox/3SelectionText2"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("../../3SelectionText1/3SelectionButton1")
+focus_neighbor_right = NodePath("../../3SelectionText3/3SelectionButton3")
+focus_next = NodePath("../../3SelectionText3/3SelectionButton3")
+focus_previous = NodePath("../../3SelectionText1/3SelectionButton1")
+theme = ExtResource("9_0safp")
+
+[node name="3SelectionText3" type="Label" parent="MainframeCanvas/MainframeControl/DialogueBox"]
+visible = false
+layout_mode = 0
+offset_left = 790.0
+offset_top = 170.0
+offset_right = 1150.0
+offset_bottom = 410.0
+theme = ExtResource("8_qnten")
+text = "[This is some sample dialogue text.]"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+clip_text = true
+
+[node name="3SelectionButton3" type="Button" parent="MainframeCanvas/MainframeControl/DialogueBox/3SelectionText3"]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+focus_neighbor_left = NodePath("../../3SelectionText2/3SelectionButton2")
+focus_neighbor_right = NodePath("../../3SelectionText1/3SelectionButton1")
+focus_next = NodePath("../../3SelectionText1/3SelectionButton1")
+focus_previous = NodePath("../../3SelectionText2/3SelectionButton2")
+theme = ExtResource("9_0safp")
+
+[node name="Frame" type="TextureRect" parent="MainframeCanvas/MainframeControl"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("6_itr44")
+
+[node name="LargeText" type="Label" parent="MainframeCanvas/MainframeControl"]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 35.0
+offset_top = 35.0
+offset_right = -34.0
+offset_bottom = -400.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("15_3a7ui")
+text = "[This is an example
+of large text
+on the screen.]"
+autowrap_mode = 3
+clip_text = true
+
+[node name="HUDCanvas" type="CanvasLayer" parent="."]
+layer = 8
+
+[node name="HUDControl" type="Control" parent="HUDCanvas" node_paths=PackedStringArray("hudTitleIcon", "hudDescription", "hudStrengthValue", "hudAgilityValue", "hudIntelligenceValue", "hudWisdomValue", "hudEnduranceValue", "pointerL1", "pointerL2", "pointerL3", "pointerL4", "abilityBarL1", "abilityBarL2", "abilityBarL3", "abilityBarL4")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("37_yp1fu")
+hudTitleIcon = NodePath("HexGrid/TitleHex/Icon")
+hudDescription = NodePath("HexGrid/TitleHex/TitleBannerZone/TitleBanner/CenterContainer/Description")
+hudStrengthValue = NodePath("HexGrid/AttributesZone/AttributesContainer/Strength/Value")
+hudAgilityValue = NodePath("HexGrid/AttributesZone/AttributesContainer/Agility/Value")
+hudIntelligenceValue = NodePath("HexGrid/AttributesZone/AttributesContainer/Intelligence/Value")
+hudWisdomValue = NodePath("HexGrid/AttributesZone/AttributesContainer/Wisdom/Value")
+hudEnduranceValue = NodePath("HexGrid/AttributesZone/AttributesContainer/Endurance/Value")
+pointerL1 = NodePath("HexGrid/PointerL1")
+pointerL2 = NodePath("HexGrid/PointerL2")
+pointerL3 = NodePath("HexGrid/PointerL3")
+pointerL4 = NodePath("HexGrid/PointerL4")
+abilityBarL1 = NodePath("HexGrid/AbilityBarZone/AbilityBarL1")
+abilityBarL2 = NodePath("HexGrid/AbilityBarZone/AbilityBarL2")
+abilityBarL3 = NodePath("HexGrid/AbilityBarZone/AbilityBarL3")
+abilityBarL4 = NodePath("HexGrid/AbilityBarZone/AbilityBarL4")
+pointerCooldown = ExtResource("17_3coux")
+pointerConsumable = ExtResource("16_3af8y")
+pointerChaos = ExtResource("17_puhjp")
+
+[node name="SUB9" type="RichTextLabel" parent="HUDCanvas/HUDControl"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -409.5
+offset_top = -300.0
+offset_right = 409.5
+offset_bottom = -65.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("7_64rt7")
+bbcode_enabled = true
+text = "[~-_-~]"
+scroll_active = false
+
+[node name="HexGrid" type="TextureRect" parent="HUDCanvas/HUDControl"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -600.0
+offset_top = -600.0
+offset_right = 600.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("26_kh1rn")
+
+[node name="GridShadow" type="TextureRect" parent="HUDCanvas/HUDControl/HexGrid"]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -600.0
+offset_top = -400.0
+offset_right = 600.0
+offset_bottom = 400.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.99, 0.99)
+pivot_offset = Vector2(600, 400)
+texture = ExtResource("26_kh1rn")
+
+[node name="AttributesZone" type="Control" parent="HUDCanvas/HUDControl/HexGrid"]
+visible = false
+clip_contents = true
+anchors_preset = 0
+offset_left = 112.0
+offset_top = 252.0
+offset_right = 1091.0
+offset_bottom = 442.0
+
+[node name="AttributesContainer" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/AttributesZone"]
+position = Vector2(500, -120)
+texture = ExtResource("16_0swxp")
+
+[node name="Strength" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/AttributesZone/AttributesContainer"]
+position = Vector2(-356, -3)
+texture = ExtResource("17_2brl8")
+
+[node name="Label" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AttributesZone/AttributesContainer/Strength"]
+offset_left = -55.0
+offset_top = -72.0
+offset_right = 56.0
+offset_bottom = 73.0
+theme = ExtResource("18_tqujy")
+text = "STR"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="Value" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AttributesZone/AttributesContainer/Strength"]
+offset_left = -55.0
+offset_top = -72.0
+offset_right = 56.0
+offset_bottom = 73.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 2
+clip_text = true
+
+[node name="Agility" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/AttributesZone/AttributesContainer"]
+position = Vector2(-185, -3)
+texture = ExtResource("18_iueg3")
+
+[node name="Label" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AttributesZone/AttributesContainer/Agility"]
+offset_left = -55.0
+offset_top = -72.0
+offset_right = 56.0
+offset_bottom = 73.0
+theme = ExtResource("18_tqujy")
+text = "AGI"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="Value" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AttributesZone/AttributesContainer/Agility"]
+offset_left = -55.0
+offset_top = -72.0
+offset_right = 56.0
+offset_bottom = 73.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 2
+clip_text = true
+
+[node name="Intelligence" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/AttributesZone/AttributesContainer"]
+position = Vector2(-12, -3)
+texture = ExtResource("19_npe3r")
+
+[node name="Label" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AttributesZone/AttributesContainer/Intelligence"]
+offset_left = -55.0
+offset_top = -72.0
+offset_right = 56.0
+offset_bottom = 73.0
+theme = ExtResource("18_tqujy")
+text = "INT"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="Value" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AttributesZone/AttributesContainer/Intelligence"]
+offset_left = -55.0
+offset_top = -72.0
+offset_right = 56.0
+offset_bottom = 73.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 2
+clip_text = true
+
+[node name="Wisdom" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/AttributesZone/AttributesContainer"]
+position = Vector2(161, -3)
+texture = ExtResource("20_jxejx")
+
+[node name="Label" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AttributesZone/AttributesContainer/Wisdom"]
+offset_left = -55.0
+offset_top = -72.0
+offset_right = 56.0
+offset_bottom = 73.0
+theme = ExtResource("18_tqujy")
+text = "WIS"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="Value" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AttributesZone/AttributesContainer/Wisdom"]
+offset_left = -55.0
+offset_top = -72.0
+offset_right = 56.0
+offset_bottom = 73.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 2
+clip_text = true
+
+[node name="Endurance" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/AttributesZone/AttributesContainer"]
+position = Vector2(333, -3)
+texture = ExtResource("21_68mtq")
+
+[node name="Label" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AttributesZone/AttributesContainer/Endurance"]
+offset_left = -55.0
+offset_top = -72.0
+offset_right = 56.0
+offset_bottom = 73.0
+theme = ExtResource("18_tqujy")
+text = "END"
+horizontal_alignment = 1
+clip_text = true
+
+[node name="Value" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AttributesZone/AttributesContainer/Endurance"]
+offset_left = -55.0
+offset_top = -72.0
+offset_right = 56.0
+offset_bottom = 73.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 2
+clip_text = true
+
+[node name="AbilityBarZone" type="Control" parent="HUDCanvas/HUDControl/HexGrid"]
+visible = false
+clip_contents = true
+anchors_preset = 0
+offset_left = 80.0
+offset_top = 351.0
+offset_right = 1193.0
+offset_bottom = 801.0
+mouse_filter = 1
+
+[node name="AbilityBarL1" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone" node_paths=PackedStringArray("icon", "description", "strengthModifier", "agilityModifier", "intelligenceModifier", "wisdomModifier", "enduranceModifier")]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-591, 101)
+texture = ExtResource("16_qj66j")
+script = ExtResource("25_pb008")
+icon = NodePath("Icon")
+description = NodePath("CenterContainer/Description")
+strengthModifier = NodePath("Underglow/StrengthValue")
+agilityModifier = NodePath("Underglow/AgilityValue")
+intelligenceModifier = NodePath("Underglow/IntelligenceValue")
+wisdomModifier = NodePath("Underglow/WisdomValue")
+enduranceModifier = NodePath("Underglow/EnduranceValue")
+
+[node name="Underglow" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1"]
+modulate = Color(1, 1, 1, 0)
+show_behind_parent = true
+texture = ExtResource("25_0mxbw")
+
+[node name="StrengthValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1/Underglow"]
+offset_left = -411.0
+offset_top = -49.0
+offset_right = -299.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AgilityValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1/Underglow"]
+offset_left = -239.0
+offset_top = -49.0
+offset_right = -127.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IntelligenceValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1/Underglow"]
+offset_left = -67.0
+offset_top = -49.0
+offset_right = 45.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WisdomValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1/Underglow"]
+offset_left = 106.0
+offset_top = -49.0
+offset_right = 218.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnduranceValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1/Underglow"]
+offset_left = 278.0
+offset_top = -49.0
+offset_right = 390.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1"]
+offset_left = -471.0
+offset_top = -49.0
+offset_right = 419.0
+offset_bottom = 47.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Description" type="RichTextLabel" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1/CenterContainer"]
+custom_minimum_size = Vector2(890, 16)
+layout_mode = 2
+mouse_filter = 1
+theme = ExtResource("26_1yb1a")
+bbcode_enabled = true
+text = "Level up this equipment to see this ability's details."
+fit_content = true
+scroll_active = false
+
+[node name="Icon" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL1"]
+position = Vector2(480, -1)
+texture = ExtResource("27_dkvv8")
+
+[node name="AbilityBarL2" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone" node_paths=PackedStringArray("icon", "description", "strengthModifier", "agilityModifier", "intelligenceModifier", "wisdomModifier", "enduranceModifier")]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-591, 201)
+texture = ExtResource("16_qj66j")
+script = ExtResource("25_pb008")
+icon = NodePath("Icon")
+description = NodePath("CenterContainer/Description")
+strengthModifier = NodePath("Underglow/StrengthValue")
+agilityModifier = NodePath("Underglow/AgilityValue")
+intelligenceModifier = NodePath("Underglow/IntelligenceValue")
+wisdomModifier = NodePath("Underglow/WisdomValue")
+enduranceModifier = NodePath("Underglow/EnduranceValue")
+
+[node name="Underglow" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2"]
+modulate = Color(1, 1, 1, 0)
+show_behind_parent = true
+texture = ExtResource("25_0mxbw")
+
+[node name="StrengthValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2/Underglow"]
+offset_left = -411.0
+offset_top = -49.0
+offset_right = -299.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AgilityValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2/Underglow"]
+offset_left = -239.0
+offset_top = -49.0
+offset_right = -127.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IntelligenceValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2/Underglow"]
+offset_left = -67.0
+offset_top = -49.0
+offset_right = 45.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WisdomValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2/Underglow"]
+offset_left = 106.0
+offset_top = -49.0
+offset_right = 218.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnduranceValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2/Underglow"]
+offset_left = 278.0
+offset_top = -49.0
+offset_right = 390.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2"]
+offset_left = -471.0
+offset_top = -49.0
+offset_right = 419.0
+offset_bottom = 47.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Description" type="RichTextLabel" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2/CenterContainer"]
+custom_minimum_size = Vector2(890, 16)
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("26_1yb1a")
+bbcode_enabled = true
+text = "Level up this equipment to see this ability's details."
+fit_content = true
+scroll_active = false
+
+[node name="Icon" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL2"]
+position = Vector2(480, -1)
+texture = ExtResource("27_dkvv8")
+
+[node name="AbilityBarL3" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone" node_paths=PackedStringArray("icon", "description", "strengthModifier", "agilityModifier", "intelligenceModifier", "wisdomModifier", "enduranceModifier")]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(-591, 301)
+texture = ExtResource("16_qj66j")
+script = ExtResource("25_pb008")
+icon = NodePath("Icon")
+description = NodePath("CenterContainer/Description")
+strengthModifier = NodePath("Underglow/StrengthValue")
+agilityModifier = NodePath("Underglow/AgilityValue")
+intelligenceModifier = NodePath("Underglow/IntelligenceValue")
+wisdomModifier = NodePath("Underglow/WisdomValue")
+enduranceModifier = NodePath("Underglow/EnduranceValue")
+
+[node name="Underglow" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3"]
+modulate = Color(1, 1, 1, 0)
+show_behind_parent = true
+texture = ExtResource("25_0mxbw")
+
+[node name="StrengthValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3/Underglow"]
+offset_left = -411.0
+offset_top = -49.0
+offset_right = -299.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AgilityValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3/Underglow"]
+offset_left = -239.0
+offset_top = -49.0
+offset_right = -127.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IntelligenceValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3/Underglow"]
+offset_left = -67.0
+offset_top = -49.0
+offset_right = 45.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WisdomValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3/Underglow"]
+offset_left = 106.0
+offset_top = -49.0
+offset_right = 218.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnduranceValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3/Underglow"]
+offset_left = 278.0
+offset_top = -49.0
+offset_right = 390.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3"]
+offset_left = -471.0
+offset_top = -49.0
+offset_right = 419.0
+offset_bottom = 47.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Description" type="RichTextLabel" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3/CenterContainer"]
+custom_minimum_size = Vector2(890, 16)
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("26_1yb1a")
+bbcode_enabled = true
+text = "Level up this equipment to see this ability's details."
+fit_content = true
+scroll_active = false
+
+[node name="Icon" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL3"]
+position = Vector2(480, -1)
+texture = ExtResource("27_dkvv8")
+
+[node name="AbilityBarL4" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone" node_paths=PackedStringArray("icon", "description", "strengthModifier", "agilityModifier", "intelligenceModifier", "wisdomModifier", "enduranceModifier")]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(531, 400)
+texture = ExtResource("16_qj66j")
+script = ExtResource("25_pb008")
+icon = NodePath("Icon")
+description = NodePath("CenterContainer/Description")
+strengthModifier = NodePath("Underglow/StrengthValue")
+agilityModifier = NodePath("Underglow/AgilityValue")
+intelligenceModifier = NodePath("Underglow/IntelligenceValue")
+wisdomModifier = NodePath("Underglow/WisdomValue")
+enduranceModifier = NodePath("Underglow/EnduranceValue")
+
+[node name="Underglow" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL4"]
+show_behind_parent = true
+texture = ExtResource("25_0mxbw")
+
+[node name="StrengthValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL4/Underglow"]
+offset_left = -411.0
+offset_top = -49.0
+offset_right = -299.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AgilityValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL4/Underglow"]
+offset_left = -239.0
+offset_top = -49.0
+offset_right = -127.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IntelligenceValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL4/Underglow"]
+offset_left = -67.0
+offset_top = -49.0
+offset_right = 45.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WisdomValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL4/Underglow"]
+offset_left = 106.0
+offset_top = -49.0
+offset_right = 218.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnduranceValue" type="Label" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL4/Underglow"]
+offset_left = 278.0
+offset_top = -49.0
+offset_right = 390.0
+offset_bottom = 47.0
+theme = ExtResource("19_jnr7g")
+text = "???"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL4"]
+offset_left = -471.0
+offset_top = -49.0
+offset_right = 419.0
+offset_bottom = 47.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Description" type="RichTextLabel" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL4/CenterContainer"]
+custom_minimum_size = Vector2(890, 16)
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("26_1yb1a")
+bbcode_enabled = true
+text = "Level up this equipment to see this ability's details."
+fit_content = true
+scroll_active = false
+
+[node name="Icon" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/AbilityBarZone/AbilityBarL4"]
+position = Vector2(480, -1)
+texture = ExtResource("27_dkvv8")
+
+[node name="PointerL1" type="TextureRect" parent="HUDCanvas/HUDControl/HexGrid"]
+visible = false
+layout_mode = 0
+offset_left = -144.0
+offset_top = 287.0
+offset_right = -4.0
+offset_bottom = 617.0
+texture = ExtResource("17_3coux")
+
+[node name="Label" type="Label" parent="HUDCanvas/HUDControl/HexGrid/PointerL1"]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 115.0
+offset_right = 193.0
+offset_bottom = 190.0
+rotation = 1.57079
+theme = ExtResource("19_jnr7g")
+text = "1"
+horizontal_alignment = 1
+
+[node name="PointerL2" type="TextureRect" parent="HUDCanvas/HUDControl/HexGrid"]
+visible = false
+layout_mode = 0
+offset_left = -144.0
+offset_top = 387.0
+offset_right = -4.0
+offset_bottom = 717.0
+texture = ExtResource("17_3coux")
+
+[node name="Label" type="Label" parent="HUDCanvas/HUDControl/HexGrid/PointerL2"]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 115.0
+offset_right = 193.0
+offset_bottom = 190.0
+rotation = 1.57079
+theme = ExtResource("19_jnr7g")
+text = "2"
+horizontal_alignment = 1
+
+[node name="PointerL3" type="TextureRect" parent="HUDCanvas/HUDControl/HexGrid"]
+visible = false
+layout_mode = 0
+offset_left = -144.0
+offset_top = 486.0
+offset_right = -4.0
+offset_bottom = 816.0
+texture = ExtResource("17_3coux")
+
+[node name="Label" type="Label" parent="HUDCanvas/HUDControl/HexGrid/PointerL3"]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 115.0
+offset_right = 193.0
+offset_bottom = 190.0
+rotation = 1.57079
+theme = ExtResource("19_jnr7g")
+text = "3"
+horizontal_alignment = 1
+
+[node name="PointerL4" type="TextureRect" parent="HUDCanvas/HUDControl/HexGrid"]
+visible = false
+layout_mode = 0
+offset_top = 585.0
+offset_right = 140.0
+offset_bottom = 915.0
+texture = ExtResource("17_3coux")
+
+[node name="Label" type="Label" parent="HUDCanvas/HUDControl/HexGrid/PointerL4"]
+layout_mode = 0
+offset_left = 94.0
+offset_top = 115.0
+offset_right = 193.0
+offset_bottom = 190.0
+rotation = 1.57079
+theme = ExtResource("19_jnr7g")
+text = "4"
+horizontal_alignment = 1
+
+[node name="TitleHex" type="TextureRect" parent="HUDCanvas/HUDControl/HexGrid"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 12.0
+offset_top = -7.0
+offset_right = 332.0
+offset_bottom = 313.0
+scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(160, 160)
+texture = ExtResource("16_18hhc")
+
+[node name="TitleBannerZone" type="Control" parent="HUDCanvas/HUDControl/HexGrid/TitleHex"]
+show_behind_parent = true
+clip_contents = true
+anchors_preset = 0
+offset_left = 214.0
+offset_top = 58.0
+offset_right = 1163.0
+offset_bottom = 261.0
+
+[node name="TitleBanner" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/TitleHex/TitleBannerZone"]
+position = Vector2(-411, 101)
+texture = ExtResource("17_f7egx")
+
+[node name="CenterContainer" type="CenterContainer" parent="HUDCanvas/HUDControl/HexGrid/TitleHex/TitleBannerZone/TitleBanner"]
+offset_left = -361.0
+offset_top = -100.0
+offset_right = 409.0
+offset_bottom = 99.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Description" type="RichTextLabel" parent="HUDCanvas/HUDControl/HexGrid/TitleHex/TitleBannerZone/TitleBanner/CenterContainer"]
+custom_minimum_size = Vector2(770, 24)
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("24_hx61r")
+bbcode_enabled = true
+text = "This is an example of a piece of equipment's description, found in the HUD--specifically, in Equipment Data."
+fit_content = true
+scroll_active = false
+
+[node name="Icon" type="Sprite2D" parent="HUDCanvas/HUDControl/HexGrid/TitleHex"]
+self_modulate = Color(1, 1, 1, 0)
+position = Vector2(157, 160)
+
+[node name="ShutterCanvas" type="CanvasLayer" parent="."]
+layer = 7
+
+[node name="ShutterControl" type="Control" parent="ShutterCanvas"]
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ShutterColor" type="ColorRect" parent="ShutterCanvas/ShutterControl"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="timeout" from="PlayerCore/BleedTimer" to="PlayerCore" method="_on_bleed_timer_timeout"]
+[connection signal="timeout" from="PlayerCore/BurnTimer" to="PlayerCore" method="_on_burn_timer_timeout"]
+[connection signal="timeout" from="PlayerCore/ElectrifyTimer" to="PlayerCore" method="_on_electrify_timer_timeout"]
+[connection signal="timeout" from="PlayerCore/FreezeTimer" to="PlayerCore" method="_on_freeze_timer_timeout"]
+[connection signal="timeout" from="PlayerCore/KOTimer" to="PlayerCore" method="_on_ko_timer_timeout"]
+[connection signal="timeout" from="PlayerCore/PoisonTimer" to="PlayerCore" method="_on_poison_timer_timeout"]
+[connection signal="timeout" from="PlayerCore/StunTimer" to="PlayerCore" method="_on_stun_timer_timeout"]
+[connection signal="timeout" from="PlayerCore/StrengthDebuffTimer" to="PlayerCore" method="_on_strength_debuff_timer_timeout"]
+[connection signal="timeout" from="PlayerCore/IntelligenceDebuffTimer" to="PlayerCore" method="_on_intelligence_debuff_timer_timeout"]
+[connection signal="timeout" from="PlayerCore/WisdomDebuffTimer" to="PlayerCore" method="_on_wisdom_debuff_timer_timeout"]
+[connection signal="timeout" from="PlayerCore/AgilityDebuffTimer" to="PlayerCore" method="_on_agility_debuff_timer_timeout"]
+[connection signal="timeout" from="PlayerCore/EnduranceDebuffTimer" to="PlayerCore" method="_on_endurance_debuff_timer_timeout"]
+[connection signal="animation_finished" from="AnimatorCore/SUB9Animator" to="AnimatorCore" method="_on_sub_9_animator_animation_finished"]
+[connection signal="animation_finished" from="AnimatorCore/TwoSelectionAnimator" to="AnimatorCore" method="_on_two_selection_animator_animation_finished"]
+[connection signal="animation_finished" from="AnimatorCore/ThreeSelectionAnimator" to="AnimatorCore" method="_on_three_selection_animator_animation_finished"]
+[connection signal="animation_finished" from="AnimatorCore/EquipmentDataAnimator" to="AnimatorCore" method="_on_equipment_data_animator_animation_finished"]
+[connection signal="timeout" from="CutsceneCore/DialogueTimer" to="CutsceneCore" method="_on_dialogue_timer_timeout"]
+[connection signal="button_down" from="MainframeCanvas/MainframeControl/DialogueBox/2SelectionText1/2SelectionButton1" to="InputCore" method="_on_selection_button_down"]
+[connection signal="focus_entered" from="MainframeCanvas/MainframeControl/DialogueBox/2SelectionText1/2SelectionButton1" to="InputCore" method="_on_selection_button_focus_entered"]
+[connection signal="pressed" from="MainframeCanvas/MainframeControl/DialogueBox/2SelectionText1/2SelectionButton1" to="InputCore" method="_on_selection_button_1_pressed"]
+[connection signal="button_down" from="MainframeCanvas/MainframeControl/DialogueBox/2SelectionText2/2SelectionButton2" to="InputCore" method="_on_selection_button_down"]
+[connection signal="focus_entered" from="MainframeCanvas/MainframeControl/DialogueBox/2SelectionText2/2SelectionButton2" to="InputCore" method="_on_selection_button_focus_entered"]
+[connection signal="pressed" from="MainframeCanvas/MainframeControl/DialogueBox/2SelectionText2/2SelectionButton2" to="InputCore" method="_on_selection_button_2_pressed"]
+[connection signal="button_down" from="MainframeCanvas/MainframeControl/DialogueBox/3SelectionText1/3SelectionButton1" to="InputCore" method="_on_selection_button_down"]
+[connection signal="focus_entered" from="MainframeCanvas/MainframeControl/DialogueBox/3SelectionText1/3SelectionButton1" to="InputCore" method="_on_selection_button_focus_entered"]
+[connection signal="pressed" from="MainframeCanvas/MainframeControl/DialogueBox/3SelectionText1/3SelectionButton1" to="InputCore" method="_on_selection_button_1_pressed"]
+[connection signal="button_down" from="MainframeCanvas/MainframeControl/DialogueBox/3SelectionText2/3SelectionButton2" to="InputCore" method="_on_selection_button_down"]
+[connection signal="focus_entered" from="MainframeCanvas/MainframeControl/DialogueBox/3SelectionText2/3SelectionButton2" to="InputCore" method="_on_selection_button_focus_entered"]
+[connection signal="pressed" from="MainframeCanvas/MainframeControl/DialogueBox/3SelectionText2/3SelectionButton2" to="InputCore" method="_on_selection_button_2_pressed"]
+[connection signal="button_down" from="MainframeCanvas/MainframeControl/DialogueBox/3SelectionText3/3SelectionButton3" to="InputCore" method="_on_selection_button_down"]
+[connection signal="focus_entered" from="MainframeCanvas/MainframeControl/DialogueBox/3SelectionText3/3SelectionButton3" to="InputCore" method="_on_selection_button_focus_entered"]
+[connection signal="pressed" from="MainframeCanvas/MainframeControl/DialogueBox/3SelectionText3/3SelectionButton3" to="InputCore" method="_on_selection_button_3_pressed"]

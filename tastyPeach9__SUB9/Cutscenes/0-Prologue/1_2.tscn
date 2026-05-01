@@ -1,0 +1,16 @@
+[gd_scene load_steps=7 format=3 uid="uid://cqrxl1dfv4a85"]
+
+[ext_resource type="Script" path="res://Cutscenes/0-Prologue/1_2.gd" id="1_jsww1"]
+[ext_resource type="PackedScene" uid="uid://xprplgqhi5fq" path="res://Cutscenes/0-Prologue/2.tscn" id="2_nff2n"]
+[ext_resource type="PackedScene" uid="uid://cxsdvcj85v2eo" path="res://Equipment/RangedWeapons/RangersBow/Code/RangersBow.tscn" id="2_pwna1"]
+[ext_resource type="PackedScene" uid="uid://dv5porovk1ia6" path="res://Equipment/MeleeWeapons/TwinDaggers/Code/TwinDaggers.tscn" id="3_afm3l"]
+[ext_resource type="PackedScene" uid="uid://dbulj2q6lv2gd" path="res://Equipment/Accessories/SurvivalKit/Code/SurvivalKit.tscn" id="4_i8o8w"]
+[ext_resource type="PackedScene" uid="uid://brkiwoowutwjx" path="res://Equipment/Accessories/TravelersTalisman/Code/TravelersTalisman.tscn" id="5_plg76"]
+
+[node name="1_2" type="Node"]
+script = ExtResource("1_jsww1")
+rangersBow = ExtResource("2_pwna1")
+twinDaggers = ExtResource("3_afm3l")
+survivalKit = ExtResource("4_i8o8w")
+travelersTalisman = ExtResource("5_plg76")
+nextScene1 = ExtResource("2_nff2n")

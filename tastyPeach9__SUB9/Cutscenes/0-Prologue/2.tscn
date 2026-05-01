@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://xprplgqhi5fq"]
+
+[ext_resource type="Script" path="res://Cutscenes/0-Prologue/2.gd" id="1_48ojg"]
+
+[node name="2" type="Node"]
+script = ExtResource("1_48ojg")
+selectionDescription = "Choose your alias."
+selection1 = "tastyApple"
+selection2 = "tastyBanana"
+selection3 = "tastyPear"
+option1 = "tastyApple"
+option2 = "tastyBanana"
+option3 = "tastyPear"
+reward = true

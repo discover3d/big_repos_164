@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://cxsdvcj85v2eo"]
+
+[ext_resource type="Script" path="res://Equipment/RangedWeapons/RangersBow/Code/RangersBow.gd" id="1_di3p8"]
+
+[node name="RangersBow" type="Node"]
+script = ExtResource("1_di3p8")
+weaponName = "Ranger's Bow"
+weaponDescription = "Every nick in this bow tells a story--there's just not enough space to write them."

@@ -1,0 +1,57 @@
+[gd_scene load_steps=11 format=3 uid="uid://bgrc861ygiww4"]
+
+[ext_resource type="Script" path="res://scripts/CarController.gd" id="1_a13ph"]
+[ext_resource type="PackedScene" uid="uid://bluxrme3t0ber" path="res://assets/models/vehicles/Muscle_2.fbx" id="2_77biw"]
+[ext_resource type="AudioStream" uid="uid://d0ojek5gxdqls" path="res://assets/sounds/tires_squal_loop.mp3" id="2_l4qmj"]
+[ext_resource type="AudioStream" uid="uid://c5qx2bxj4guye" path="res://assets/sounds/boost-loop.mp3" id="3_irtho"]
+[ext_resource type="AudioStream" uid="uid://c8d0t0fuv5v2p" path="res://assets/sounds/engine-loop-1-normalized.mp3" id="3_r5pjf"]
+[ext_resource type="PackedScene" uid="uid://cra064ucudkn2" path="res://prefabs/skidmark.tscn" id="3_tt0ga"]
+[ext_resource type="AudioStream" uid="uid://0txmjr54qy0" path="res://assets/sounds/boost-start.wav" id="4_dom1y"]
+[ext_resource type="AudioStream" uid="uid://bx4no7lif2ah4" path="res://assets/sounds/boost-end.wav" id="5_rtsd8"]
+[ext_resource type="PackedScene" uid="uid://cli2yuf5kf0io" path="res://prefabs/boostmark.tscn" id="8_j1d6r"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o8366"]
+size = Vector3(1, 0.545288, 1.78015)
+
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("steeringTires")]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_a13ph")
+drag = 0.96
+steeringTires = [NodePath("Car/RootNode/Muscle 2 wheel front left"), NodePath("Car/RootNode/Muscle 2 wheel front right")]
+skidSound = ExtResource("2_l4qmj")
+boostSound = ExtResource("3_irtho")
+boostStartSound = ExtResource("4_dom1y")
+boostEndSound = ExtResource("5_rtsd8")
+engineSound = ExtResource("3_r5pjf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.304871, 0.00921631)
+shape = SubResource("BoxShape3D_o8366")
+
+[node name="Car" parent="." instance=ExtResource("2_77biw")]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+
+[node name="BoostHost" type="Node3D" parent="Car/RootNode/Muscle 2 wheel rear right" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.005, 0.002, 0)
+
+[node name="Boostmark" parent="Car/RootNode/Muscle 2 wheel rear right/BoostHost" instance=ExtResource("8_j1d6r")]
+
+[node name="Skidmark" parent="Car/RootNode/Muscle 2 wheel rear left" index="0" instance=ExtResource("3_tt0ga")]
+material_override = null
+emit = false
+
+[node name="BoostHost" type="Node3D" parent="Car/RootNode/Muscle 2 wheel rear left" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.005, 0.002, 0)
+
+[node name="Boostmark" parent="Car/RootNode/Muscle 2 wheel rear left/BoostHost" instance=ExtResource("8_j1d6r")]
+
+[node name="FrontRaycast" type="RayCast3D" parent="."]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0.307962, 0.00215816, 0.482647)
+target_position = Vector3(0, -3, 0)
+
+[node name="RearRaycast" type="RayCast3D" parent="."]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0.308, 0.02, -0.483)
+target_position = Vector3(0, -3, 0)
+
+[editable path="Car"]

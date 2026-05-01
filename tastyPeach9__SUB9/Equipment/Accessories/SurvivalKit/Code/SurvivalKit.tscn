@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dbulj2q6lv2gd"]
+
+[ext_resource type="Script" path="res://Equipment/Accessories/SurvivalKit/Code/SurvivalKit.gd" id="1_05kxh"]
+
+[node name="SurvivalKit" type="Node"]
+script = ExtResource("1_05kxh")

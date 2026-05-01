@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bnv8m1igkpq6i"]
+
+[ext_resource type="Script" path="res://Equipment/MeleeWeapons/TamersWhip/Code/TamersWhip.gd" id="1_8gbcb"]
+
+[node name="TamersWhip" type="Node"]
+script = ExtResource("1_8gbcb")

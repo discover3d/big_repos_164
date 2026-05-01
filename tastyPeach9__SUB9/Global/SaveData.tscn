@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://di8cvvew5yyik"]
+
+[ext_resource type="Script" path="res://Global/SaveData.gd" id="1_sbeux"]
+
+[node name="SaveData" type="Node"]
+script = ExtResource("1_sbeux")

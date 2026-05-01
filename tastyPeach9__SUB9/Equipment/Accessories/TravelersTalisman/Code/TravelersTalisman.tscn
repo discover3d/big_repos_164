@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://brkiwoowutwjx"]
+
+[ext_resource type="Script" path="res://Equipment/Accessories/TravelersTalisman/Code/TravelersTalisman.gd" id="1_rgkm1"]
+
+[node name="TravelersTalisman" type="Node"]
+script = ExtResource("1_rgkm1")

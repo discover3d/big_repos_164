@@ -1,0 +1,71 @@
+[gd_scene load_steps=7 format=3 uid="uid://dw8bqrhmjmuxy"]
+
+[ext_resource type="Script" path="res://Equipment/MeleeWeapons/BaseballBat/Code/BaseballBat.gd" id="1_wylpy"]
+[ext_resource type="Script" path="res://Equipment/MeleeWeapons/BaseballBat/Abilities/Slug.gd" id="2_h0x1o"]
+[ext_resource type="Texture2D" uid="uid://dy47634j7rnhc" path="res://Equipment/MeleeWeapons/BaseballBat/Textures/BaseballBatIcon.png" id="2_su7gk"]
+[ext_resource type="Script" path="res://Equipment/MeleeWeapons/BaseballBat/Abilities/Wind-Up.gd" id="3_wru8q"]
+[ext_resource type="Script" path="res://Equipment/MeleeWeapons/BaseballBat/Abilities/HomeRun.gd" id="4_4kkcr"]
+[ext_resource type="Texture2D" uid="uid://crnp3u45etxba" path="res://Equipment/MeleeWeapons/BaseballBat/Textures/SlugIcon.png" id="4_ud2an"]
+
+[node name="BaseballBat" type="Node" node_paths=PackedStringArray("abilityL1", "abilityL2", "abilityL3")]
+script = ExtResource("1_wylpy")
+title = "Baseball Bat"
+icon = ExtResource("2_su7gk")
+description = "[[color=#f38ba8]Baseball Bat[/color]] An American classic, the baseball bat has been many a thug's weapon of choice--and for good reason. Its rudimentary form invokes the inner savage. A great choice for consistent damage--assuming you have the fortitude to properly wield it."
+abilityL1 = NodePath("Slug")
+abilityL2 = NodePath("Wind-Up")
+abilityL3 = NodePath("HomeRun")
+
+[node name="Slug" type="Node" parent="."]
+script = ExtResource("2_h0x1o")
+damageType = "Concussive"
+statusEffect = true
+statusEffectWhich = "Stun"
+statusEffectChance = 10
+title = "Slug"
+description = "[[color=#f9e2af]Slug[/color]] Batter up! Swing until they drop. Deals [color=#fab387]concussive[/color] damage, with a slight chance to [shake][color=#f5c2e7]stun[/color][/shake]."
+icon = ExtResource("4_ud2an")
+strengthModifier = 150
+agilityModifier = 25
+enduranceModifier = 25
+chaosGenerated = 2
+abilityCooldownRaw = 3
+equipmentCooldownRaw = 2
+playerCooldownRaw = 1
+equipmentCooldown = true
+playerCooldown = true
+
+[node name="Wind-Up" type="Node" parent="."]
+script = ExtResource("3_wru8q")
+buffWhich = "Strength"
+buffDuration = 30
+title = "Wind-Up"
+description = "[[color=#f9e2af]Wind-Up[/color]] The big leaguers understand the importance of good form. Buffs [color=#fab387]strength[/color]."
+strengthModifier = 25
+wisdomModifier = 50
+enduranceModifier = 25
+chaosGenerated = 1
+abilityCooldownRaw = 90
+equipmentCooldownRaw = 2
+playerCooldownRaw = 1
+equipmentCooldown = true
+playerCooldown = true
+
+[node name="HomeRun" type="Node" parent="."]
+script = ExtResource("4_4kkcr")
+chaosCost = 50
+damageType = "Concussive"
+statusEffect = true
+statusEffectWhich = "KO"
+statusEffectChance = 50
+title = "Home Run!"
+description = "[[color=#f38ba8]Home Run![/color]] [color=#89dceb]Mother[/color] is ready to show the crowd some real action. Deals heavy [color=#fab387]concussive damage, with a high chance to [color=#f5c2e7][shake]KO[/shake][/color]."
+strengthModifier = 650
+agilityModifier = 50
+enduranceModifier = 50
+chaosGenerated = 3
+abilityCooldownRaw = 3
+equipmentCooldownRaw = 2
+playerCooldownRaw = 1
+equipmentCooldown = true
+playerCooldown = true

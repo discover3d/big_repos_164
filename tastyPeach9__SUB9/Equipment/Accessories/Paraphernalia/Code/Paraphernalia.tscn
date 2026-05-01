@@ -1,0 +1,71 @@
+[gd_scene load_steps=7 format=3 uid="uid://dq6hrvo5lruix"]
+
+[ext_resource type="Script" path="res://Equipment/Accessories/Paraphernalia/Code/Paraphernalia.gd" id="1_rqgr4"]
+[ext_resource type="Texture2D" uid="uid://7tu1dwupqkcj" path="res://Equipment/Accessories/Paraphernalia/Textures/ParaphernaliaIcon.png" id="2_a8hjr"]
+[ext_resource type="Script" path="res://Equipment/Accessories/Paraphernalia/Code/Drag.gd" id="2_mjmii"]
+[ext_resource type="Script" path="res://Equipment/Accessories/Paraphernalia/Code/Snort.gd" id="3_si2b6"]
+[ext_resource type="Script" path="res://Equipment/Accessories/Paraphernalia/Code/Shoot.gd" id="4_cebd0"]
+[ext_resource type="Texture2D" uid="uid://dkrbbgnbcnjd3" path="res://Equipment/Accessories/Paraphernalia/Textures/DragIcon.png" id="4_eyue7"]
+
+[node name="Paraphernalia" type="Node" node_paths=PackedStringArray("abilityL1", "abilityL2", "abilityL3")]
+script = ExtResource("1_rqgr4")
+title = "Paraphernalia"
+icon = ExtResource("2_a8hjr")
+description = "[[color=#89b4fa]Paraphernalia[/color]] An assortment of goods used to partake in the age-old ritual of recreational indulgence. Can provide powerful beneficial effects, though often at a heavy cost."
+abilityL1 = NodePath("Drag")
+abilityL2 = NodePath("Snort")
+abilityL3 = NodePath("Shoot")
+
+[node name="Drag" type="Node" parent="."]
+script = ExtResource("2_mjmii")
+chaosCost = 9
+buffWhich = "Endurance"
+buffDuration = 30
+whichCost = "Intelligence"
+costAmount = 100
+cost = true
+title = "Drag"
+description = "[[color=#f38ba8]Drag[/color]] Take a moment to breathe the chaos in, deep... Sacrifices [color=#89b4fa]intelligence[/color] to buff your [color=#a6e3a1]endurance[/color]."
+icon = ExtResource("4_eyue7")
+wisdomModifier = 40
+enduranceModifier = 10
+chaosGenerated = 1
+abilityCooldownRaw = 30
+equipmentCooldownRaw = 6
+playerCooldownRaw = 5
+equipmentCooldown = true
+playerCooldown = true
+
+[node name="Snort" type="Node" parent="."]
+script = ExtResource("3_si2b6")
+ammunitionType = "Pixie Dust"
+buffWhich = "Hyper"
+buffDuration = 30
+title = "Snort"
+description = "[[color=#cdd6f4]Snort[/color]] May cause nosebleeds. Consumes rare [color=#cdd6f4]Pixie Dust[/color] to apply [color=#f5c2e7][shake]hyper[/shake][/color]."
+chaosGenerated = 1
+abilityCooldownRaw = 30
+equipmentCooldownRaw = 3
+playerCooldownRaw = 2
+equipmentCooldown = true
+playerCooldown = true
+
+[node name="Shoot" type="Node" parent="."]
+script = ExtResource("4_cebd0")
+chaosCost = 33
+buffWhich = "Strength"
+buffDuration = 30
+whichCost = "Endurance"
+costAmount = 50
+cost = true
+title = "Shoot"
+description = "[[color=#f38ba8]Shoot[/color]] Shoot the chaos straight into your veins, and unleash your latent potential. Sacrifices [color=#a6e3a1]endurance[/color] for massive [color=#fab387]strength[/color]."
+strengthModifier = 25
+wisdomModifier = 50
+enduranceModifier = 25
+chaosGenerated = 1
+abilityCooldownRaw = 30
+equipmentCooldownRaw = 6
+playerCooldownRaw = 5
+equipmentCooldown = true
+playerCooldown = true

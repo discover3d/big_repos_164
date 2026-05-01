@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://gyurx1gwfeis"]
+
+[ext_resource type="Script" path="res://Equipment/Accessories/AlchemistsKit/Code/AlchemistsKit.gd" id="1_57pwe"]
+
+[node name="AlchemistsKit" type="Node"]
+script = ExtResource("1_57pwe")

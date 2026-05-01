@@ -1,0 +1,75 @@
+[gd_scene load_steps=9 format=3 uid="uid://wyhq77mq5t7i"]
+
+[ext_resource type="Script" path="res://Equipment/RangedWeapons/Shotgun/Code/Shotgun.gd" id="1_6sh1i"]
+[ext_resource type="Script" path="res://Equipment/RangedWeapons/Shotgun/Abilities/Spreadshot.gd" id="2_uqn6y"]
+[ext_resource type="Texture2D" uid="uid://dfed7iiio85jq" path="res://Equipment/RangedWeapons/Shotgun/Textures/ShotgunIcon.png" id="2_wfsfr"]
+[ext_resource type="Script" path="res://Equipment/RangedWeapons/Shotgun/Abilities/Buttstroke.gd" id="3_e5ig7"]
+[ext_resource type="Texture2D" uid="uid://ubin68o5gu1x" path="res://Equipment/RangedWeapons/Shotgun/Textures/SpreadshotIcon.png" id="3_yy60k"]
+[ext_resource type="Texture2D" uid="uid://dw3u3r7kcrfay" path="res://Equipment/RangedWeapons/Shotgun/Textures/ButtstrokeIcon.png" id="4_0e34f"]
+[ext_resource type="Script" path="res://Equipment/RangedWeapons/Shotgun/Abilities/ChaosEye.gd" id="4_fixbw"]
+[ext_resource type="Texture2D" uid="uid://b53wylgtgeump" path="res://Equipment/Textures/LockedAbilityIcon.png" id="5_mvbv0"]
+
+[node name="Shotgun" type="Node" node_paths=PackedStringArray("abilityL1", "abilityL2", "abilityL3")]
+script = ExtResource("1_6sh1i")
+title = "Shotgun"
+icon = ExtResource("2_wfsfr")
+description = "[[color=#a6e3a1]Shotgun[/color]] The ideal weapon for those who prefer to blow a hole straight through life's problems. Not only does it pack a puch, but this weapon excels at inflicting [color=#f5c2e7][shake]stun[/shake][/color] as well."
+abilityL1 = NodePath("Spreadshot")
+abilityL1Icon = ExtResource("3_yy60k")
+abilityL2 = NodePath("Buttstroke")
+abilityL2Icon = ExtResource("4_0e34f")
+abilityL3 = NodePath("ChaosEye")
+abilityL3Icon = ExtResource("5_mvbv0")
+
+[node name="Spreadshot" type="Node" parent="."]
+script = ExtResource("2_uqn6y")
+ammunitionType = "Shotgun Shells"
+damageType = "Piercing"
+statusEffect = true
+statusEffectWhich = "Stun"
+statusEffectChance = 10
+title = "Spreadshot"
+description = "[[color=#cdd6f4]Spreadshot[/color]] Bullets for people who can't aim. Consumes [color=#cdd6f4]Shotgun Shells[/color] to deal [color=#f9e2af]piercing[/color] damage, with a high chance to [color=#f5c2e7][shake]stun[/shake][/color]."
+icon = ExtResource("3_yy60k")
+strengthModifier = 475
+agilityModifier = 25
+chaosGenerated = 3
+abilityCooldownRaw = 4
+equipmentCooldownRaw = 3
+playerCooldownRaw = 2
+equipmentCooldown = true
+playerCooldown = true
+
+[node name="Buttstroke" type="Node" parent="."]
+script = ExtResource("3_e5ig7")
+damageType = "Concussive"
+statusEffect = true
+statusEffectWhich = "Stun"
+title = "Buttstroke"
+description = "[[color=#f9e2af]Buttstroke[/color]] Even when you're all out of shells, the shotgun's butt makes for a deadly weapon in a pinch. Deals [color=#fab387]concussive[/color] damage, with a slight chance to [color=#f5c2e7][shake]stun[/shake][/color]."
+icon = ExtResource("4_0e34f")
+strengthModifier = 275
+agilityModifier = 25
+chaosGenerated = 2
+abilityCooldownRaw = 3
+equipmentCooldownRaw = 2
+playerCooldownRaw = 1
+equipmentCooldown = true
+playerCooldown = true
+
+[node name="ChaosEye" type="Node" parent="."]
+script = ExtResource("4_fixbw")
+chaosCost = 10
+damageType = "Piercing"
+statusEffect = true
+statusEffectWhich = "Stun"
+title = "Chaos Eye"
+description = "[[color=#f38ba8]Chaos Eye[/color]] [color=#89dceb]Mother[/color] is always watching, be it in plain site or through the barrel of your shotgun. If she likes what she sees, she may even join the fun. Deals [color=#f9e2af]piercing[/color] damage, guaranteed [color=#f5c2e7][shake]stun[/shake][/color]."
+icon = ExtResource("5_mvbv0")
+strengthModifier = 500
+chaosGenerated = 3
+abilityCooldownRaw = 4
+equipmentCooldownRaw = 3
+playerCooldownRaw = 2
+equipmentCooldown = true
+playerCooldown = true

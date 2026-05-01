@@ -1,0 +1,68 @@
+[gd_scene load_steps=7 format=3 uid="uid://dqbp20o1b8rxe"]
+
+[ext_resource type="Script" path="res://Equipment/Accessories/ExplosivesKit/Code/ExplosivesKit.gd" id="1_vy8c3"]
+[ext_resource type="Texture2D" uid="uid://clkjlcyn5jg6e" path="res://Equipment/Accessories/ExplosivesKit/Textures/ExplosivesKitIcon.png" id="2_c6u4q"]
+[ext_resource type="Script" path="res://Equipment/Accessories/ExplosivesKit/Code/Molotov.gd" id="2_m2stn"]
+[ext_resource type="Script" path="res://Equipment/Accessories/ExplosivesKit/Code/PipeBomb.gd" id="4_bcwuy"]
+[ext_resource type="Texture2D" uid="uid://dpuoq6wkpkpr6" path="res://Equipment/Accessories/ExplosivesKit/Textures/MolotovIcon.png" id="4_g132n"]
+[ext_resource type="Script" path="res://Equipment/Accessories/ExplosivesKit/Code/SuicideVest.gd" id="5_0i5eg"]
+
+[node name="ExplosivesKit" type="Node" node_paths=PackedStringArray("abilityL1", "abilityL2", "abilityL3")]
+script = ExtResource("1_vy8c3")
+title = "Explosives Kit"
+icon = ExtResource("2_c6u4q")
+description = "[[color=#89b4fa]Explosives Kit[/color]] A prime example of a promising mind gone to waste. Human ingenuity has so much potential for good... This is how you choose to use it?"
+abilityL1 = NodePath("Molotov")
+abilityL2 = NodePath("PipeBomb")
+abilityL3 = NodePath("SuicideVest")
+
+[node name="Molotov" type="Node" parent="."]
+script = ExtResource("2_m2stn")
+ammunitionType = "Molotov Kits"
+damageType = "Heat"
+statusEffect = true
+statusEffectWhich = "Burning"
+statusEffectChance = 50
+title = "Molotov"
+description = "[[color=#cdd6f4]Molotov[/color]] A longstanding symbol of rebellion, the molotov cocktail is a delightfully simple way to spread the flames of liberation. Consumes [color=#cdd6f4]Molotov Kits[/color] to deal [color=#89b4fa]heat[/color] damage, with a high chance to cause [color=#f5c2e7][shake]burning[/shake][/color]."
+icon = ExtResource("4_g132n")
+strengthModifier = 25
+agilityModifier = 25
+intelligenceModifier = 50
+chaosGenerated = 2
+abilityCooldownRaw = 5
+equipmentCooldownRaw = 4
+playerCooldownRaw = 3
+equipmentCooldown = true
+playerCooldown = true
+
+[node name="PipeBomb" type="Node" parent="."]
+script = ExtResource("4_bcwuy")
+ammunitionType = "Explosive Powder"
+damageType = "Concussive"
+title = "Pipe Bomb"
+description = "[[color=#cdd6f4]Pipe Bomb[/color]] It doesn't get much shadier than this. (Or does it?) Use [color=#cdd6f4]Explosive Powder[/color] to deal massive [color=#fab387]concussive[/color] damage."
+intelligenceModifier = 999
+abilityCooldownRaw = 5
+equipmentCooldownRaw = 4
+playerCooldownRaw = 3
+equipmentCooldown = true
+playerCooldown = true
+
+[node name="SuicideVest" type="Node" parent="."]
+script = ExtResource("5_0i5eg")
+chaosCost = 99
+damageType = "Concussive"
+title = "Suicide Vest"
+description = "[[color=#f38ba8]Suicide Vest[/color]] Make the ultimate sacrifice for [color=#89dceb]Mother[/color]. Probably kills your opponent, but definitely kills you too."
+strengthModifier = 999
+agilityModifier = 999
+intelligenceModifier = 999
+wisdomModifier = 999
+enduranceModifier = 999
+chaosGenerated = 999
+abilityCooldownRaw = 12
+equipmentCooldownRaw = 11
+playerCooldownRaw = 10
+equipmentCooldown = true
+playerCooldown = true

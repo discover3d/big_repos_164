@@ -1,0 +1,166 @@
+[gd_scene load_steps=19 format=3 uid="uid://mfa2synjdlfk"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_t7827"]
+[ext_resource type="AudioStream" uid="uid://bpt4jevexg53p" path="res://assets/music/Kevin MacLeod Early Riser.mp3" id="2_c84ke"]
+[ext_resource type="PackedScene" uid="uid://bgrc861ygiww4" path="res://prefabs/player.tscn" id="3_wq6sf"]
+[ext_resource type="Script" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3D.gd" id="4_6eirm"]
+[ext_resource type="Script" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="5_imq5s"]
+[ext_resource type="Texture2D" uid="uid://cocbjetomxx0d" path="res://assets/floor.jpg" id="6_tqvd2"]
+[ext_resource type="PackedScene" uid="uid://spn2ggagxfek" path="res://prefabs/car_ui.tscn" id="7_xijl6"]
+[ext_resource type="PackedScene" uid="uid://bja3eomfnycr7" path="res://prefabs/fps_counter.tscn" id="8_kr7w5"]
+[ext_resource type="Script" path="res://scripts/HWInfoLabel.gd" id="9_ongn1"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_oaxop"]
+sky_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+ground_horizon_color = Color(0.64625, 0.65575, 0.67075, 1)
+
+[sub_resource type="Sky" id="Sky_6mocw"]
+sky_material = SubResource("ProceduralSkyMaterial_oaxop")
+
+[sub_resource type="Environment" id="Environment_ye6pf"]
+background_mode = 2
+sky = SubResource("Sky_6mocw")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cd251"]
+size = Vector3(10, 0.2, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qd8e3"]
+albedo_texture = ExtResource("6_tqvd2")
+emission = Color(0.556863, 0.490196, 0.835294, 1)
+clearcoat_enabled = true
+uv1_scale = Vector3(100, 100, 100)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 3.03143
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_3e6gm"]
+material = SubResource("StandardMaterial3D_qd8e3")
+size = Vector2(10, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7btc6"]
+size = Vector3(3, 0.2, 10)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xnjjn"]
+emission_enabled = true
+emission = Color(0.647059, 0.14902, 0.768627, 1)
+emission_energy_multiplier = 6.25
+
+[sub_resource type="BoxMesh" id="BoxMesh_4mxl5"]
+material = SubResource("StandardMaterial3D_xnjjn")
+
+[node name="Main" type="Node"]
+script = ExtResource("1_t7827")
+gameTheme = ExtResource("2_c84ke")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ye6pf")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.914959, 0.142643, 0.377494, 0, -0.935444, 0.353475, 0.403545, -0.323415, -0.855893, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." node_paths=PackedStringArray("rollNode") instance=ExtResource("3_wq6sf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.57715, 0)
+acceleration = 70.0
+traction = 1.5
+maxForce = 20.0
+rollNode = NodePath("Car")
+
+[node name="PhantomCamera3D" type="Node3D" parent="."]
+transform = Transform3D(-1, -1.35055e-07, 6.75272e-08, 0, 0.447212, 0.894427, -1.50996e-07, 0.894427, -0.447212, 6.03963e-07, 10.5769, -3.99987)
+script = ExtResource("4_6eirm")
+priority_override = false
+priority = 0
+follow_mode = 3
+follow_group = Array[NodePath]([NodePath("../Player")])
+follow_parameters/distance = 8.944
+follow_parameters/auto_distance = false
+follow_parameters/target_offset = Vector3(0, 0, 0)
+follow_parameters/damping = true
+follow_parameters/damping_value = 10.0
+look_at_mode = 2
+look_at_target = NodePath("../Player")
+look_at_parameters/look_at_target_offset = Vector3(0, 0, 0)
+tween_parameters = null
+tween_on_load = true
+inactive_update_mode = 0
+camera_3D_resource = null
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-1, -1.35055e-07, 6.75272e-08, 0, 0.447212, 0.894427, -1.50996e-07, 0.894427, -0.447212, 6.03963e-07, 10.5769, -3.99987)
+fov = 90.0
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D"]
+script = ExtResource("5_imq5s")
+
+[node name="Player2" parent="." node_paths=PackedStringArray("rollNode") instance=ExtResource("3_wq6sf")]
+transform = Transform3D(0.999945, 0, -0.0104372, 0, 1, 0, 0.0104372, 0, 0.999945, 0.923443, 2.53502, 0.0512164)
+acceleration = 70.0
+traction = 2.0
+maxForce = 70.0
+rollNode = NodePath("Car")
+
+[node name="Muscle 2" parent="Player2/Car/RootNode" index="0"]
+transform = Transform3D(100, 9.53674e-07, 0, 0, -1.19209e-05, 100, 0, -100, -1.19209e-05, 0, 0.599999, 0)
+
+[node name="Floor7" type="StaticBody3D" parent="."]
+transform = Transform3D(200, 0, 0, 0, 200, 0, 0, 0, 200, -10, 0, 10)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_cd251")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor7"]
+transform = Transform3D(1.00248, 0, 0, 0, 1.00248, 0, 0, 0, 1.00248, 0, 0, 0)
+mesh = SubResource("PlaneMesh_3e6gm")
+
+[node name="Car UI" parent="." instance=ExtResource("7_xijl6")]
+
+[node name="FPSCounter" parent="." instance=ExtResource("8_kr7w5")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.735719, 0.677287, 0, -0.677287, 0.735719, 0.0158911, 1.89537, 10.6851)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_7btc6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(3, 0, 0, 0, 0.2, -2.32831e-09, 0, 4.65661e-11, 10, 0, 0, 0)
+mesh = SubResource("BoxMesh_4mxl5")
+
+[node name="ClockLabel" type="Label" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -86.0
+offset_bottom = 23.0
+grow_horizontal = 0
+text = "Current Time"
+horizontal_alignment = 2
+
+[node name="BuildLabel" type="Label" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Build Label"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[node name="HWInfoLabel" type="Label" parent="."]
+offset_right = 70.0
+offset_bottom = 23.0
+text = "HW INFO"
+script = ExtResource("9_ongn1")
+
+[editable path="Player"]
+[editable path="Player/Car"]
+[editable path="Player2"]
+[editable path="Player2/Car"]
+[editable path="FPSCounter"]

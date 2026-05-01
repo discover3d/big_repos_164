@@ -1,0 +1,16 @@
+[gd_scene load_steps=7 format=3 uid="uid://dhatbsqfiabrm"]
+
+[ext_resource type="Script" path="res://Cutscenes/0-Prologue/1_3.gd" id="1_yxvd1"]
+[ext_resource type="PackedScene" uid="uid://bhy5a2tjakveg" path="res://Equipment/RangedWeapons/WanderersStaff/Code/WanderersStaff.tscn" id="2_ij71w"]
+[ext_resource type="PackedScene" uid="uid://bnv8m1igkpq6i" path="res://Equipment/MeleeWeapons/TamersWhip/Code/TamersWhip.tscn" id="3_7qq1e"]
+[ext_resource type="PackedScene" uid="uid://gyurx1gwfeis" path="res://Equipment/Accessories/AlchemistsKit/Code/AlchemistsKit.tscn" id="4_6ink7"]
+[ext_resource type="PackedScene" uid="uid://dv1pr8hgk6pe5" path="res://Equipment/Accessories/DustyGrimoire/Code/DustyGrimoire.tscn" id="5_xfawy"]
+[ext_resource type="PackedScene" uid="uid://xprplgqhi5fq" path="res://Cutscenes/0-Prologue/2.tscn" id="6_d3405"]
+
+[node name="1_3" type="Node"]
+script = ExtResource("1_yxvd1")
+wanderersStaff = ExtResource("2_ij71w")
+tamersWhip = ExtResource("3_7qq1e")
+alchemistsKit = ExtResource("4_6ink7")
+dustyGrimoire = ExtResource("5_xfawy")
+nextScene1 = ExtResource("6_d3405")

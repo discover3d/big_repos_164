@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dv1pr8hgk6pe5"]
+
+[ext_resource type="Script" path="res://Equipment/Accessories/DustyGrimoire/Code/DustyGrimoire.gd" id="1_scfk6"]
+
+[node name="DustyGrimoire" type="Node"]
+script = ExtResource("1_scfk6")

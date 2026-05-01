@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://bi7rkr8bgqgnt"]
+
+[ext_resource type="Script" path="res://Cutscenes/0-Prologue/1_1.gd" id="1_8a2r8"]
+[ext_resource type="PackedScene" uid="uid://xprplgqhi5fq" path="res://Cutscenes/0-Prologue/2.tscn" id="2_71wgc"]
+
+[node name="1_1" type="Node"]
+script = ExtResource("1_8a2r8")
+limiter = 23
+nextSceneType = "Cutscene"
+nextScene1 = ExtResource("2_71wgc")

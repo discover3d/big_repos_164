@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dv5porovk1ia6"]
+
+[ext_resource type="Script" path="res://Equipment/MeleeWeapons/TwinDaggers/Code/TwinDaggers.gd" id="1_yaeqm"]
+
+[node name="TwinDaggers" type="Node"]
+script = ExtResource("1_yaeqm")
